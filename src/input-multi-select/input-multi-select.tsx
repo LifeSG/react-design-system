@@ -233,7 +233,7 @@ export const InputMultiSelect = <T, V>({
         />
     );
 
-    const renderSelectorContent = () => {
+    const renderValue = () => {
         // the tags are not announced, so the combobox has the same value as
         // the "count" display
         if (showTags) {
@@ -278,7 +278,7 @@ export const InputMultiSelect = <T, V>({
                     aria-describedby={ariaDescribedBy}
                     aria-invalid={ariaInvalid}
                 >
-                    {renderSelectorContent()}
+                    {renderValue()}
                 </ExpandableElement>
             </InputBox>
         );

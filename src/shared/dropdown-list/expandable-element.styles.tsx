@@ -36,11 +36,11 @@ export const Selector = styled.div<StyleProps>`
 
     ${({ $disabled }) => $disabled && "cursor: not-allowed;"}
 
-    ${({ $variant, $dynamicHeight }) =>
+    ${({ $variant }) =>
         $variant === "small" &&
         css`
-            ${Font["body-md-regular"]}
-            height: ${$dynamicHeight ? "auto" : "calc(2.5rem - 2px)"};
+            ${Font["body-md-regular"]};
+            height: calc(2.5rem - 2px);
         `}
 
     ${({ $dynamicHeight, $variant, $editable }) =>

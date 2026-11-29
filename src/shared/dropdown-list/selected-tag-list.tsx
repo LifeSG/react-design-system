@@ -40,7 +40,6 @@ export const SelectedTagList = ({
     const containerRef = useRef<HTMLDivElement>(null);
     const { width = 0, height = 0 } = useResizeDetector({
         targetRef: containerRef,
-        handleHeight: true,
     });
     // `null` renders every tag so that the rows can be measured
     const [visibleCount, setVisibleCount] = useState<number | null>(null);
