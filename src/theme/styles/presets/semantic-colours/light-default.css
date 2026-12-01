@@ -33,6 +33,7 @@
     /* icon */
     --fds-colour-icon: var(--fds-colour-neutral-50);
     --fds-colour-icon-subtle: var(--fds-colour-neutral-60);
+    --fds-colour-icon-subtlest: var(--fds-colour-neutral-70);
     --fds-colour-icon-strongest: var(--fds-colour-neutral-20);
     --fds-colour-icon-primary: var(--fds-colour-primary-50);
     --fds-colour-icon-primary-subtle: var(--fds-colour-primary-60);
@@ -45,12 +46,16 @@
     --fds-colour-icon-selected-hover: var(--fds-colour-primary-40);
     --fds-colour-icon-disabled: var(--fds-colour-neutral-50);
     --fds-colour-icon-disabled-subtle: var(--fds-colour-neutral-60);
+    --fds-colour-icon-disabled-subtlest: var(--fds-colour-neutral-70);
     --fds-colour-icon-selected-disabled: var(--fds-colour-neutral-60);
     --fds-colour-icon-success: var(--fds-colour-success-50);
+    --fds-colour-icon-success-subtle: var(--fds-colour-success-60);
     --fds-colour-icon-warning: var(--fds-colour-warning-60);
     --fds-colour-icon-error: var(--fds-colour-error-50);
+    --fds-colour-icon-error-subtle: var(--fds-colour-error-60);
     --fds-colour-icon-error-strong: var(--fds-colour-error-40);
     --fds-colour-icon-info: var(--fds-colour-info-50);
+    --fds-colour-icon-info-subtle: var(--fds-colour-info-60);
     --fds-colour-icon-inverse: var(--fds-colour-white);
     --fds-colour-icon-primary-inverse: var(--fds-colour-primary-inverse);
 
