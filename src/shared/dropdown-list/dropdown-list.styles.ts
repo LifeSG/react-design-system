@@ -179,7 +179,7 @@ export const resultStateContainer = css`
 `;
 
 export const labelIcon = css`
-    margin-right: ${Spacing["spacing-4"]};
+    margin-right: ${Spacing["spacing-8"]};
     color: ${Colour["icon-error"]};
     height: 1em;
     width: 1em;
