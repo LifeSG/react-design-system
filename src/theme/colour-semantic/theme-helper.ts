@@ -107,6 +107,7 @@ export const ColourSemantic: {
     "text-subtlest": getSemanticColour("text-subtlest"),
     "text-primary": getSemanticColour("text-primary"),
     "text-primary-strong": getSemanticColour("text-primary-strong"),
+    "text-primary-stronger": getSemanticColour("text-primary-stronger"),
     "text-primary-strongest": getSemanticColour("text-primary-strongest"),
     "text-brand": getSemanticColour("text-brand"),
     "text-secondary": getSemanticColour("text-secondary"),
@@ -130,6 +131,7 @@ export const ColourSemantic: {
     // icon
     icon: getSemanticColour("icon"),
     "icon-subtle": getSemanticColour("icon-subtle"),
+    "icon-subtlest": getSemanticColour("icon-subtlest"),
     "icon-strongest": getSemanticColour("icon-strongest"),
     "icon-primary": getSemanticColour("icon-primary"),
     "icon-primary-subtle": getSemanticColour("icon-primary-subtle"),
@@ -144,13 +146,17 @@ export const ColourSemantic: {
 
     "icon-disabled": getSemanticColour("icon-disabled"),
     "icon-disabled-subtle": getSemanticColour("icon-disabled-subtle"),
+    "icon-disabled-subtlest": getSemanticColour("icon-disabled-subtlest"),
     "icon-selected-disabled": getSemanticColour("icon-selected-disabled"),
 
     "icon-success": getSemanticColour("icon-success"),
+    "icon-success-subtle": getSemanticColour("icon-success-subtle"),
     "icon-warning": getSemanticColour("icon-warning"),
     "icon-error": getSemanticColour("icon-error"),
+    "icon-error-subtle": getSemanticColour("icon-error-subtle"),
     "icon-error-strong": getSemanticColour("icon-error-strong"),
     "icon-info": getSemanticColour("icon-info"),
+    "icon-info-subtle": getSemanticColour("icon-info-subtle"),
     "icon-inverse": getSemanticColour("icon-inverse"),
     "icon-primary-inverse": getSemanticColour("icon-primary-inverse"),
 
@@ -243,6 +249,8 @@ export const ColourSemantic: {
     "bg-secondary-subtle": getSemanticColour("bg-secondary-subtle"),
     "bg-secondary-subtler": getSemanticColour("bg-secondary-subtler"),
     "bg-secondary-subtlest": getSemanticColour("bg-secondary-subtlest"),
+    "bg-brand-subtler": getSemanticColour("bg-brand-subtler"),
+    "bg-brand-subtlest": getSemanticColour("bg-brand-subtlest"),
     "bg-available": getSemanticColour("bg-available"),
 
     "bg-primary-hover": getSemanticColour("bg-primary-hover"),

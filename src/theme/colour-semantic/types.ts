@@ -16,6 +16,7 @@ export type SemanticColourSet = {
     "text-subtlest": SemanticColourValue;
     "text-primary": SemanticColourValue;
     "text-primary-strong": SemanticColourValue;
+    "text-primary-stronger": SemanticColourValue;
     "text-primary-strongest": SemanticColourValue;
     "text-brand": SemanticColourValue;
     "text-secondary": SemanticColourValue;
@@ -39,6 +40,7 @@ export type SemanticColourSet = {
     // icon
     icon: SemanticColourValue;
     "icon-subtle": SemanticColourValue;
+    "icon-subtlest": SemanticColourValue;
     "icon-strongest": SemanticColourValue;
     "icon-primary": SemanticColourValue;
     "icon-primary-subtle": SemanticColourValue;
@@ -53,13 +55,17 @@ export type SemanticColourSet = {
 
     "icon-disabled": SemanticColourValue;
     "icon-disabled-subtle": SemanticColourValue;
+    "icon-disabled-subtlest": SemanticColourValue;
     "icon-selected-disabled": SemanticColourValue;
 
     "icon-success": SemanticColourValue;
+    "icon-success-subtle": SemanticColourValue;
     "icon-warning": SemanticColourValue;
     "icon-error": SemanticColourValue;
+    "icon-error-subtle": SemanticColourValue;
     "icon-error-strong": SemanticColourValue;
     "icon-info": SemanticColourValue;
+    "icon-info-subtle": SemanticColourValue;
     "icon-inverse": SemanticColourValue;
     "icon-primary-inverse": SemanticColourValue;
 
@@ -148,6 +154,8 @@ export type SemanticColourSet = {
     "bg-secondary-subtle": SemanticColourValue;
     "bg-secondary-subtler": SemanticColourValue;
     "bg-secondary-subtlest": SemanticColourValue;
+    "bg-brand-subtler": SemanticColourValue;
+    "bg-brand-subtlest": SemanticColourValue;
     "bg-available": SemanticColourValue;
 
     "bg-primary-hover": SemanticColourValue;

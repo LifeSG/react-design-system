@@ -13,6 +13,7 @@ export const SPFColourSet: SemanticColourSet = {
     "text-subtlest": getPrimitiveColour("neutral-60"),
     "text-primary": getPrimitiveColour("primary-40"),
     "text-primary-strong": getPrimitiveColour("primary-30"),
+    "text-primary-stronger": getPrimitiveColour("primary-30"),
     "text-primary-strongest": getPrimitiveColour("primary-20"),
     "text-brand": getPrimitiveColour("brand-10"),
     "text-secondary": getPrimitiveColour("secondary-60"),
@@ -36,6 +37,7 @@ export const SPFColourSet: SemanticColourSet = {
     // icon
     icon: getPrimitiveColour("neutral-50"),
     "icon-subtle": getPrimitiveColour("neutral-60"),
+    "icon-subtlest": getPrimitiveColour("neutral-70"),
     "icon-strongest": getPrimitiveColour("neutral-20"),
     "icon-primary": getPrimitiveColour("primary-40"),
     "icon-primary-subtle": getPrimitiveColour("primary-50"),
@@ -51,13 +53,17 @@ export const SPFColourSet: SemanticColourSet = {
 
     "icon-disabled": getPrimitiveColour("neutral-50"),
     "icon-disabled-subtle": getPrimitiveColour("neutral-60"),
+    "icon-disabled-subtlest": getPrimitiveColour("neutral-70"),
     "icon-selected-disabled": getPrimitiveColour("neutral-60"),
 
     "icon-success": getPrimitiveColour("success-50"),
+    "icon-success-subtle": getPrimitiveColour("success-60"),
     "icon-warning": getPrimitiveColour("warning-50"),
     "icon-error": getPrimitiveColour("error-50"),
+    "icon-error-subtle": getPrimitiveColour("error-60"),
     "icon-error-strong": getPrimitiveColour("error-40"),
     "icon-info": getPrimitiveColour("info-50"),
+    "icon-info-subtle": getPrimitiveColour("info-60"),
 
     "icon-inverse": getPrimitiveColour("white"),
     "icon-primary-inverse": getPrimitiveColour("primary-inverse"),
@@ -147,6 +153,8 @@ export const SPFColourSet: SemanticColourSet = {
     "bg-secondary-subtle": getPrimitiveColour("secondary-60"),
     "bg-secondary-subtler": getPrimitiveColour("secondary-95"),
     "bg-secondary-subtlest": getPrimitiveColour("secondary-100"),
+    "bg-brand-subtler": getPrimitiveColour("brand-95"),
+    "bg-brand-subtlest": getPrimitiveColour("brand-100"),
     "bg-available": "#6DD0A1",
 
     "bg-primary-hover": getPrimitiveColour("primary-30"),

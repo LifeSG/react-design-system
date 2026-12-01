@@ -57,6 +57,7 @@ export const SemanticColourDisplay = ({
                         "text-subtlest",
                         "text-primary",
                         "text-primary-strong",
+                        "text-primary-stronger",
                         "text-primary-strongest",
                         "text-brand",
                         "text-secondary",
@@ -95,6 +96,7 @@ export const SemanticColourDisplay = ({
                     tokens={[
                         "icon",
                         "icon-subtle",
+                        "icon-subtlest",
                         "icon-strongest",
                         "icon-primary",
                         "icon-primary-subtle",
@@ -115,16 +117,20 @@ export const SemanticColourDisplay = ({
                     tokens={[
                         "icon-disabled",
                         "icon-disabled-subtle",
+                        "icon-disabled-subtlest",
                         "icon-selected-disabled",
                     ]}
                 />
                 <SemanticColourPalette
                     tokens={[
                         "icon-success",
+                        "icon-success-subtle",
                         "icon-warning",
                         "icon-error",
+                        "icon-error-subtle",
                         "icon-error-strong",
                         "icon-info",
+                        "icon-info-subtle",
                     ]}
                 />
                 <SemanticColourPalette
@@ -216,6 +222,8 @@ export const SemanticColourDisplay = ({
                         "bg-secondary-subtle",
                         "bg-secondary-subtler",
                         "bg-secondary-subtlest",
+                        "bg-brand-subtler",
+                        "bg-brand-subtlest",
                         "bg-available",
                     ]}
                 />
