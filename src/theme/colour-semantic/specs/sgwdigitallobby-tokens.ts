@@ -13,6 +13,7 @@ export const SGWDigitalLobbyColourSet: SemanticColourSet = {
     "text-subtlest": getPrimitiveColour("neutral-60"),
     "text-primary": getPrimitiveColour("primary-50"),
     "text-primary-strong": getPrimitiveColour("primary-40"),
+    "text-primary-stronger": getPrimitiveColour("primary-30"),
     "text-primary-strongest": getPrimitiveColour("primary-20"),
     "text-brand": getPrimitiveColour("brand-50"),
     "text-secondary": getPrimitiveColour("secondary-50"),
@@ -36,6 +37,7 @@ export const SGWDigitalLobbyColourSet: SemanticColourSet = {
     // icon
     icon: getPrimitiveColour("neutral-50"),
     "icon-subtle": getPrimitiveColour("neutral-60"),
+    "icon-subtlest": getPrimitiveColour("neutral-70"),
     "icon-strongest": getPrimitiveColour("neutral-20"),
     "icon-primary": getPrimitiveColour("primary-50"),
     "icon-primary-subtle": getPrimitiveColour("primary-60"),
@@ -51,13 +53,17 @@ export const SGWDigitalLobbyColourSet: SemanticColourSet = {
 
     "icon-disabled": getPrimitiveColour("neutral-50"),
     "icon-disabled-subtle": getPrimitiveColour("neutral-60"),
+    "icon-disabled-subtlest": getPrimitiveColour("neutral-70"),
     "icon-selected-disabled": getPrimitiveColour("neutral-60"),
 
     "icon-success": getPrimitiveColour("success-50"),
+    "icon-success-subtle": getPrimitiveColour("success-60"),
     "icon-warning": getPrimitiveColour("warning-60"),
     "icon-error": getPrimitiveColour("error-50"),
+    "icon-error-subtle": getPrimitiveColour("error-60"),
     "icon-error-strong": getPrimitiveColour("error-40"),
     "icon-info": getPrimitiveColour("info-50"),
+    "icon-info-subtle": getPrimitiveColour("info-60"),
 
     "icon-inverse": getPrimitiveColour("white"),
     "icon-primary-inverse": getPrimitiveColour("primary-inverse"),
@@ -147,6 +153,8 @@ export const SGWDigitalLobbyColourSet: SemanticColourSet = {
     "bg-secondary-subtle": getPrimitiveColour("secondary-60"),
     "bg-secondary-subtler": getPrimitiveColour("secondary-95"),
     "bg-secondary-subtlest": getPrimitiveColour("secondary-100"),
+    "bg-brand-subtler": getPrimitiveColour("brand-95"),
+    "bg-brand-subtlest": getPrimitiveColour("brand-100"),
     "bg-available": "#6DD0A1",
 
     "bg-primary-hover": getPrimitiveColour("primary-40"),
@@ -178,12 +186,13 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
     // text
     text: getPrimitiveColour("neutral-100"),
     "text-subtle": getPrimitiveColour("neutral-80"),
-    "text-subtler": getPrimitiveColour("neutral-60"),
-    "text-subtlest": getPrimitiveColour("neutral-50"),
+    "text-subtler": getPrimitiveColour("neutral-70"),
+    "text-subtlest": getPrimitiveColour("neutral-60"),
     "text-primary": getPrimitiveColour("primary-60"),
     "text-primary-strong": getPrimitiveColour("primary-70"),
+    "text-primary-stronger": getPrimitiveColour("primary-80"),
     "text-primary-strongest": getPrimitiveColour("primary-90"),
-    "text-brand": getPrimitiveColour("brand-50"),
+    "text-brand": getPrimitiveColour("brand-60"),
     "text-secondary": getPrimitiveColour("secondary-60"),
     "text-secondary-subtle": getPrimitiveColour("secondary-50"),
 
@@ -203,13 +212,14 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
     "text-inverse": getPrimitiveColour("black"),
 
     // icon - adjusted for dark mode
-    icon: getPrimitiveColour("neutral-60"),
-    "icon-subtle": getPrimitiveColour("neutral-50"),
-    "icon-strongest": getPrimitiveColour("neutral-90"),
+    icon: getPrimitiveColour("neutral-70"),
+    "icon-subtle": getPrimitiveColour("neutral-60"),
+    "icon-subtlest": getPrimitiveColour("neutral-50"),
+    "icon-strongest": getPrimitiveColour("neutral-100"),
     "icon-primary": getPrimitiveColour("primary-60"),
     "icon-primary-subtle": getPrimitiveColour("primary-50"),
     "icon-primary-subtlest": getPrimitiveColour("primary-40"),
-    "icon-brand": getPrimitiveColour("brand-50"),
+    "icon-brand": getPrimitiveColour("brand-60"),
     "icon-secondary": getPrimitiveColour("secondary-60"),
     "icon-secondary-subtle": getPrimitiveColour("secondary-50"),
 
@@ -220,20 +230,24 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
 
     "icon-disabled": getPrimitiveColour("neutral-60"),
     "icon-disabled-subtle": getPrimitiveColour("neutral-50"),
+    "icon-disabled-subtlest": getPrimitiveColour("neutral-40"),
     "icon-selected-disabled": getPrimitiveColour("neutral-50"),
 
     "icon-success": getPrimitiveColour("success-60"),
-    "icon-warning": getPrimitiveColour("warning-50"),
+    "icon-success-subtle": getPrimitiveColour("success-50"),
+    "icon-warning": getPrimitiveColour("warning-70"),
     "icon-error": getPrimitiveColour("error-60"),
+    "icon-error-subtle": getPrimitiveColour("error-50"),
     "icon-error-strong": getPrimitiveColour("error-70"),
     "icon-info": getPrimitiveColour("info-60"),
+    "icon-info-subtle": getPrimitiveColour("info-50"),
 
     "icon-inverse": getPrimitiveColour("black"),
     "icon-primary-inverse": getPrimitiveColour("primary-inverse"),
 
     // border - adjusted for dark mode
     border: getPrimitiveColour("neutral-50"),
-    "border-strong": getPrimitiveColour("neutral-40"),
+    "border-strong": getPrimitiveColour("neutral-50"),
     "border-stronger": getPrimitiveColour("neutral-60"),
     "border-primary": getPrimitiveColour("primary-60"),
     "border-primary-strong": getPrimitiveColour("primary-70"),
@@ -265,7 +279,7 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
     bg: getPrimitiveColour("black"),
     "bg-strong": getPrimitiveColour("neutral-10"),
     "bg-stronger": getPrimitiveColour("neutral-20"),
-    "bg-strongest": getPrimitiveColour("neutral-20"),
+    "bg-strongest": getPrimitiveColour("neutral-30"),
 
     "bg-hover": getPrimitiveColour("primary-20"),
     "bg-hover-strong": getPrimitiveColour("primary-20"),
@@ -290,8 +304,8 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
     "bg-success-strong-hover": getPrimitiveColour("success-70"),
     "bg-warning": getPrimitiveColour("warning-10"),
     "bg-warning-hover": getPrimitiveColour("warning-20"),
-    "bg-warning-strong": getPrimitiveColour("warning-60"),
-    "bg-warning-strong-hover": getPrimitiveColour("warning-70"),
+    "bg-warning-strong": getPrimitiveColour("warning-70"),
+    "bg-warning-strong-hover": getPrimitiveColour("warning-80"),
     "bg-info": getPrimitiveColour("info-10"),
     "bg-info-hover": getPrimitiveColour("info-20"),
     "bg-info-strong": getPrimitiveColour("info-60"),
@@ -316,6 +330,8 @@ export const SGWDigitalLobbyDarkColourSet: SemanticColourSet = {
     "bg-secondary-subtle": getPrimitiveColour("secondary-50"),
     "bg-secondary-subtler": getPrimitiveColour("secondary-20"),
     "bg-secondary-subtlest": getPrimitiveColour("secondary-10"),
+    "bg-brand-subtler": getPrimitiveColour("brand-20"),
+    "bg-brand-subtlest": getPrimitiveColour("brand-10"),
     "bg-available": "#185339", // Darker green for dark mode
 
     "bg-primary-hover": getPrimitiveColour("primary-70"),
