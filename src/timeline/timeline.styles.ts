@@ -71,29 +71,29 @@ export const lineIndicator = css`
     border-radius: ${Radius["full"]};
 
     &[data-variant="completed"] {
-        background-color: ${Colour["icon-success"]};
+        background-color: ${Colour["icon-success-subtle"]};
     }
 
     &[data-variant="current"],
     &[data-variant="upcoming-active"] {
-        background-color: ${Colour["icon-primary-subtle"]};
+        background-color: ${Colour["icon-primary-subtlest"]};
     }
 
     &[data-variant="upcoming-inactive"] {
-        background-color: ${Colour["icon-subtle"]};
+        background-color: ${Colour["icon-subtlest"]};
     }
 
     &[data-variant="disabled"] {
-        background-color: ${Colour["icon-disabled-subtle"]};
+        background-color: ${Colour["icon-disabled-subtlest"]};
     }
 
     &[data-variant="numeric"] {
-        background-color: ${Colour["icon-info"]};
+        background-color: ${Colour["icon-info-subtle"]};
     }
 
     &[data-variant="error"] {
         margin-left: -0.15rem;
-        background-color: ${Colour["icon-error"]};
+        background-color: ${Colour["icon-error-subtle"]};
     }
 `;
 
