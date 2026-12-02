@@ -8,8 +8,13 @@ type DisclaimerTextLinkProps = Omit<TypographyLinkProps, "children">;
  * Each key corresponds to a standard disclaimer link. When a key is omitted, the
  * default URL for the active theme is used. Provided values are merged with the
  * theme defaults, so only the attributes supplied are overridden.
+ *
+ * `contact` and `feedback` only have defaults for some themes. For other
+ * themes, they are only rendered when provided.
  */
 export interface DisclaimerLinks {
+    contact?: DisclaimerTextLinkProps | undefined;
+    feedback?: DisclaimerTextLinkProps | undefined;
     privacy?: DisclaimerTextLinkProps | undefined;
     termsOfUse?: DisclaimerTextLinkProps | undefined;
     reportVulnerability?: DisclaimerTextLinkProps | undefined;

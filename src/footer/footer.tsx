@@ -183,7 +183,13 @@ export const Footer = <T,>({
                 className={styles.bottomSection}
                 stretch={isStretch}
             >
-                <div key="disclaimer" className={styles.bottomSectionContent}>
+                <div
+                    key="disclaimer"
+                    className={clsx(
+                        styles.bottomSectionContent,
+                        styles.disclaimerSection
+                    )}
+                >
                     {renderDisclaimerLinks()}
                 </div>
                 <div
