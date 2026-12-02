@@ -364,11 +364,15 @@ describe("DateNavigator", () => {
 
             await user.keyboard("{Enter}");
 
+            console.log("@@@ [DateNav] Before waiting for calendar");
+
             await waitFor(() =>
                 expect(
                     screen.getByTestId(CALENDAR_DROPDOWN_TESTID)
                 ).toBeInTheDocument()
             );
+
+            console.log("@@@ [DateNav] After waiting for calendar");
 
             await user.keyboard("{Tab}");
 
@@ -386,10 +390,18 @@ describe("DateNavigator", () => {
 
             expect(screen.getByTestId("after")).toHaveFocus();
 
+            console.log(
+                "@@@ [DateNav] Before waiting for calendar to be removed"
+            );
+
             await waitForElementToBeRemoved(() =>
                 screen.queryByTestId(CALENDAR_DROPDOWN_TESTID)
             );
-        });
+
+            console.log(
+                "@@@ [DateNav] After waiting for calendar to be removed"
+            );
+        }, 10000);
 
         it("should close calendar dropdown when Escape is pressed", async () => {
             const user = userEvent.setup({

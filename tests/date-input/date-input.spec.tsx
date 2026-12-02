@@ -290,7 +290,11 @@ describe("DateInput", () => {
 
             await user.keyboard("{Tab}");
 
+            console.log("@@@ [DateInput] Before waiting for calendar");
+
             await waitFor(() => screen.getByTestId(CALENDAR_TESTID));
+
+            console.log("@@@ [DateInput] After waiting for calendar");
 
             expect(screen.getByLabelText("Date")).toHaveFocus();
             expect(mockOnFocus).toHaveBeenCalledTimes(1);
@@ -315,8 +319,15 @@ describe("DateInput", () => {
 
             await user.keyboard("{Tab}");
 
+            console.log(
+                "@@@ [DateInput] Before waiting for calendar to be removed"
+            );
+
             await waitForElementToBeRemoved(() =>
                 screen.queryByTestId(CALENDAR_TESTID)
+            );
+            console.log(
+                "@@@ [DateInput] After waiting for calendar to be removed"
             );
 
             expect(screen.getByTestId("after")).toHaveFocus();
@@ -327,12 +338,16 @@ describe("DateInput", () => {
                 await user.keyboard("{Shift>}{Tab}{/Shift}");
             });
 
+            console.log("@@@ [DateInput] Before waiting for calendar 2");
+
             await waitFor(() => {
                 expect(screen.getByLabelText("Year")).toHaveFocus();
                 expect(screen.getByTestId(CALENDAR_TESTID)).toBeVisible();
                 expect(mockOnFocus).toHaveBeenCalledTimes(2);
                 expect(mockOnBlur).toHaveBeenCalledTimes(1);
             });
+
+            console.log("@@@ [DateInput] After waiting for calendar 2");
         });
     });
 
