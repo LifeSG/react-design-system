@@ -1,15 +1,9 @@
-import {
-    act,
-    render,
-    screen,
-    waitFor,
-    waitForElementToBeRemoved,
-} from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { L1OptionProps } from "src";
 import { InputNestedSelect } from "src";
 
-import { setupCommonDomMocks } from "../_common";
+import { setupCommonDomMocks, waitForElementToBeRemoved } from "../_common";
 
 jest.mock("react-resize-detector");
 

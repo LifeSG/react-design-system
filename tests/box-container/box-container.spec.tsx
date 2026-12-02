@@ -45,14 +45,16 @@ describe("BoxContainer", () => {
         expect(getExpandButton(true)).not.toBeInTheDocument();
     });
 
-    it("should be expanded if specified", () => {
+    it("should be expanded if specified", async () => {
         render(
             <BoxContainer title={DEFAULT_TITLE} expanded={true}>
                 <p>{DEFAULT_TEXT}</p>
             </BoxContainer>
         );
 
-        expectExpanded(screen.getByTestId(EXPANDABLE_CONTAINER_ID));
+        await waitFor(() => {
+            expectExpanded(screen.getByTestId(EXPANDABLE_CONTAINER_ID));
+        });
         expect(getExpandButton()).toHaveAttribute("aria-expanded", "true");
     });
 
