@@ -93,12 +93,7 @@ const Component = (props: ButtonProps, ref: ButtonRef) => {
             {...otherProps}
         >
             {loading ? (
-                <ComponentLoadingSpinner
-                    className={clsx(
-                        styles.spinner,
-                        hasChildren && styles.spinnerHasChildren
-                    )}
-                />
+                <ComponentLoadingSpinner className={clsx(styles.spinner)} />
             ) : icon ? (
                 React.cloneElement(icon, { "aria-hidden": true })
             ) : null}
