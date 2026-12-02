@@ -184,6 +184,12 @@ export const OtherCustomisations: StoryObj<Component> = {
                     ],
                 ]}
                 disclaimerLinks={{
+                    contact: {
+                        href: "https://www.example.gov.sg/contact",
+                    },
+                    feedback: {
+                        href: "https://www.example.gov.sg/feedback",
+                    },
                     privacy: {
                         href: "https://www.google.com",
                         target: "_blank",
