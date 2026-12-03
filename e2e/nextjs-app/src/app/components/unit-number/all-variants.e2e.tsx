@@ -29,6 +29,15 @@ export default function Story() {
                 readOnly
             />
             <Form.UnitNumberInput
+                data-testid="unit-number-readonly-with-value"
+                label={{
+                    children: "Readonly with value",
+                    subtitle: "This is the subtitle",
+                }}
+                readOnly
+                value="01-02"
+            />
+            <Form.UnitNumberInput
                 data-testid="unit-number-error"
                 label={{
                     children: "Error",
