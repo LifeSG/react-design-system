@@ -400,11 +400,7 @@ export const UnitNumberInput = ({
                 aria-invalid={ariaInvalid}
                 className={styles.readOnlyContainer}
             >
-                <Typography.BodyBL
-                    inline
-                    aria-hidden
-                    className={styles.readOnlyFloor}
-                >
+                <Typography.BodyBL aria-hidden>
                     {displayValueArr[0]}
                 </Typography.BodyBL>
                 <Typography.BodyBL
@@ -414,7 +410,7 @@ export const UnitNumberInput = ({
                 >
                     -
                 </Typography.BodyBL>
-                <Typography.BodyBL aria-hidden id={unitLabelId}>
+                <Typography.BodyBL aria-hidden>
                     {displayValueArr[1]}
                 </Typography.BodyBL>
                 <VisuallyHidden>{liveMessageForReadOnly}</VisuallyHidden>

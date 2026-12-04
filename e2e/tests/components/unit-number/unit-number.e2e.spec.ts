@@ -8,7 +8,6 @@ class StoryPage extends AbstractStoryPage {
         defaultUnitNumber: Locator;
         disabledUnitNumber: Locator;
         readonlyUnitNumber: Locator;
-        readonlyWithValueUnitNumber: Locator;
         errorUnitNumber: Locator;
     };
 
@@ -19,9 +18,6 @@ class StoryPage extends AbstractStoryPage {
             defaultUnitNumber: page.getByTestId("unit-number-default"),
             disabledUnitNumber: page.getByTestId("unit-number-disabled"),
             readonlyUnitNumber: page.getByTestId("unit-number-readonly"),
-            readonlyWithValueUnitNumber: page.getByTestId(
-                "unit-number-readonly-with-value"
-            ),
             errorUnitNumber: page.getByTestId("unit-number-error"),
         };
     }
@@ -72,15 +68,6 @@ test.describe("UnitNumberInput", () => {
                 });
             });
 
-            await test.step("Readonly with value state focus", async () => {
-                await story.locators.readonlyWithValueUnitNumber
-                    .getByTestId("readonly-display")
-                    .focus();
-                await compareScreenshot(story, "readonly-with-value", {
-                    locator: story.locators.readonlyWithValueUnitNumber,
-                });
-            });
-
             await test.step("Error state focus", async () => {
                 await story.locators.errorUnitNumber
                     .getByTestId("floor-input")
@@ -120,18 +107,6 @@ test.describe("UnitNumberInput", () => {
                 await expect(story.locators.readonlyUnitNumber)
                     .toMatchAriaSnapshot(`
                 - text: "Readonly This is the subtitle #"
-                - textbox "Readonly Enter floor number":
-                    - /placeholder: "00"
-                - paragraph: "-"
-                - textbox "Readonly Enter unit number":
-                    - /placeholder: "8888"
-                `);
-            });
-
-            await test.step("Readonly with value state", async () => {
-                await expect(story.locators.readonlyWithValueUnitNumber)
-                    .toMatchAriaSnapshot(`
-                - text: "Readonly with value This is the subtitle #"
                 - textbox "Readonly Enter floor number":
                     - /placeholder: "00"
                 - paragraph: "-"
@@ -189,15 +164,6 @@ test.describe("UnitNumberInput", () => {
                     .focus();
                 await compareScreenshot(story, "readonly", {
                     locator: story.locators.readonlyUnitNumber,
-                });
-            });
-
-            await test.step("Readonly with value state focus", async () => {
-                await story.locators.readonlyWithValueUnitNumber
-                    .getByTestId("readonly-display")
-                    .focus();
-                await compareScreenshot(story, "readonly-with-value", {
-                    locator: story.locators.readonlyWithValueUnitNumber,
                 });
             });
 

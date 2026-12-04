@@ -2,8 +2,6 @@ import { css } from "@linaria/core";
 
 import { Colour, Spacing } from "../theme";
 
-export const hashContainer = css``;
-
 export const segment = css`
     @supports (field-sizing: content) {
         width: auto;
@@ -37,10 +35,6 @@ export const segmentUnit = css`
         width: 6rem;
     }
 
-    input {
-        text-align: left;
-    }
-
     @supports (field-sizing: content) {
         input {
             min-width: 6rem;
@@ -55,10 +49,6 @@ export const unitNumberDivider = css`
 
 export const unitNumberDividerInactive = css`
     color: ${Colour["text-disabled"]};
-`;
-
-export const readOnlyFloor = css`
-    flex-shrink: 0;
 `;
 
 export const readOnlyContainer = css`
