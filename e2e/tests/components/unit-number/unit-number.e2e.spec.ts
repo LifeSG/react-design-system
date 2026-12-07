@@ -200,6 +200,16 @@ test.describe("UnitNumberInput", () => {
 
     test.describe(() => {
         test.beforeEach(async ({ story }) => {
+            await story.init("large-font", { theme: "sgw-digital-lobby" });
+        });
+
+        test("Large font", async ({ story }) => {
+            await compareScreenshot(story, "mount");
+        });
+    });
+
+    test.describe(() => {
+        test.beforeEach(async ({ story }) => {
             await story.init("grid-layout");
         });
 

@@ -333,7 +333,7 @@ export const UnitNumberInput = ({
                 }
                 autoComplete={autoComplete}
                 styleType="no-border"
-                className={clsx(styles.input, styles.floorInput)}
+                className={clsx(styles.segment, styles.segmentFloor)}
             />
             <VisuallyHidden aria-hidden id={floorLabelId}>
                 Enter floor number
@@ -370,11 +370,7 @@ export const UnitNumberInput = ({
                 }
                 autoComplete={autoComplete}
                 styleType="no-border"
-                className={clsx(
-                    styles.input,
-                    styles.floorInput,
-                    styles.unitInput
-                )}
+                className={clsx(styles.segment, styles.segmentUnit)}
             />
             <VisuallyHidden aria-hidden id={unitLabelId}>
                 Enter unit number
@@ -404,11 +400,19 @@ export const UnitNumberInput = ({
                 aria-invalid={ariaInvalid}
                 className={styles.readOnlyContainer}
             >
-                <Typography.BodyBL>{displayValueArr[0]}</Typography.BodyBL>
-                <Typography.BodyBL className={styles.unitNumberDivider}>
+                <Typography.BodyBL aria-hidden>
+                    {displayValueArr[0]}
+                </Typography.BodyBL>
+                <Typography.BodyBL
+                    inline
+                    aria-hidden
+                    className={styles.unitNumberDivider}
+                >
                     -
                 </Typography.BodyBL>
-                <Typography.BodyBL>{displayValueArr[1]}</Typography.BodyBL>
+                <Typography.BodyBL aria-hidden>
+                    {displayValueArr[1]}
+                </Typography.BodyBL>
                 <VisuallyHidden>{liveMessageForReadOnly}</VisuallyHidden>
             </div>
         );
@@ -428,10 +432,7 @@ export const UnitNumberInput = ({
         >
             <div
                 data-testid="addon"
-                className={clsx(
-                    styles.hashContainer,
-                    inputGroupStyles.labelAddonContainer
-                )}
+                className={clsx(inputGroupStyles.labelAddonContainer)}
                 data-disabled={disabled}
                 data-read-only={readOnly}
             >
