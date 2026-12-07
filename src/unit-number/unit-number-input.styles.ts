@@ -5,7 +5,8 @@ import { Colour, Spacing } from "../theme";
 export const segment = css`
     @supports (field-sizing: content) {
         width: auto;
-        flex-shrink: 0;
+        flex: 0 1 auto;
+        min-width: 1ch;
 
         input {
             field-sizing: content;
