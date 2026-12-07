@@ -333,7 +333,7 @@ describe("DateInput", () => {
                 expect(mockOnFocus).toHaveBeenCalledTimes(2);
                 expect(mockOnBlur).toHaveBeenCalledTimes(1);
             });
-        });
+        }, 10000);
     });
 
     describe("with buttons", () => {

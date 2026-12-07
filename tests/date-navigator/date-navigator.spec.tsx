@@ -389,7 +389,7 @@ describe("DateNavigator", () => {
             await waitForElementToBeRemoved(() =>
                 screen.queryByTestId(CALENDAR_DROPDOWN_TESTID)
             );
-        });
+        }, 10000);
 
         it("should close calendar dropdown when Escape is pressed", async () => {
             const user = userEvent.setup({

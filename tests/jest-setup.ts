@@ -1,6 +1,10 @@
 import { jest } from "@jest/globals";
+import { Globals } from "@react-spring/web";
 import type * as ThemeHooks from "src/theme/theme-provider/hooks";
 import type { ThemeContextValue } from "src/theme/theme-provider/types";
+
+// Disable animations for react-spring to improve stability and performance
+Globals.assign({ skipAnimation: true });
 
 // Polyfill PointerEvent for jsdom (extends MouseEvent to get button, clientX, etc.)
 if (typeof globalThis.PointerEvent === "undefined") {

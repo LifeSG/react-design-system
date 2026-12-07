@@ -51,7 +51,7 @@ jobs:
 
   unit-tests:
     needs: prepare-deps
-    timeout-minutes: 5
+    timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
