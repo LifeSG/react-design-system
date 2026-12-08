@@ -2,6 +2,16 @@ import type { ThemeType } from "../theme/types";
 import type { InternalDisclaimerLinks } from "./footer-helper";
 
 const BaseDisclaimerLinks: InternalDisclaimerLinks = {
+    contact: {
+        href: "https://ask.gov.sg/lifesg/questions/new",
+        target: "_blank",
+        rel: "noopener",
+    },
+    feedback: {
+        href: "https://ask.gov.sg/lifesg/questions/new",
+        target: "_blank",
+        rel: "noopener",
+    },
     privacy: {
         href: "https://www.life.gov.sg/privacy-statement",
         target: "_blank",
@@ -21,6 +31,16 @@ const BaseDisclaimerLinks: InternalDisclaimerLinks = {
 };
 
 const BookingSgDisclaimerLinks: InternalDisclaimerLinks = {
+    contact: {
+        href: "https://go.gov.sg/bsgcontactus",
+        target: "_blank",
+        rel: "noopener",
+    },
+    feedback: {
+        href: "https://go.gov.sg/bsgcontactus",
+        target: "_blank",
+        rel: "noopener",
+    },
     privacy: {
         href: "https://assets.life.gov.sg/bookingsg/BSG_Privacy_Policy.pdf",
         target: "_blank",
@@ -116,6 +136,16 @@ const SportSGOrangeWhereDisclaimerLinks: InternalDisclaimerLinks = {
 };
 
 const SupportGoWhereDisclaimerLinks: InternalDisclaimerLinks = {
+    contact: {
+        href: "https://supportgowhere.life.gov.sg/contact-us",
+        target: "_blank",
+        rel: "noopener",
+    },
+    feedback: {
+        href: "https://supportgowhere.life.gov.sg/contact-us",
+        target: "_blank",
+        rel: "noopener",
+    },
     privacy: {
         href: "https://supportgowhere.life.gov.sg/privacy-statement.pdf",
         target: "_blank",

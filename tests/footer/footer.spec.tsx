@@ -109,6 +109,16 @@ describe("Footer", () => {
     describe("disclaimerLinks", () => {
         it("should be able to override the link props", () => {
             const disclaimerLinks: DisclaimerLinks = {
+                contact: {
+                    href: "https://www.abc.com/contact",
+                    target: "_blank",
+                    rel: "noopener",
+                },
+                feedback: {
+                    href: "https://www.abc.com/feedback",
+                    target: "_blank",
+                    rel: "noopener",
+                },
                 privacy: {
                     href: "https://www.abc.com/one",
                     target: "_blank",
@@ -177,6 +187,130 @@ describe("Footer", () => {
             expect(reportLink.href).toBe(
                 "https://tech.gov.sg/report_vulnerability"
             );
+        });
+
+        it("should not render contact and feedback links if the theme has no defaults", () => {
+            render(
+                <ThemeProvider theme="spf">
+                    <Footer />
+                </ThemeProvider>
+            );
+
+            expect(
+                screen.queryByRole("link", { name: "Contact" })
+            ).not.toBeInTheDocument();
+            expect(
+                screen.queryByRole("link", { name: "Feedback" })
+            ).not.toBeInTheDocument();
+        });
+
+        it.each`
+            theme               | href
+            ${undefined}        | ${"https://ask.gov.sg/lifesg/questions/new"}
+            ${"lifesg"}         | ${"https://ask.gov.sg/lifesg/questions/new"}
+            ${"bookingsg"}      | ${"https://go.gov.sg/bsgcontactus"}
+            ${"supportgowhere"} | ${"https://supportgowhere.life.gov.sg/contact-us"}
+        `(
+            "should render default contact and feedback links for $theme theme",
+            ({
+                theme,
+                href,
+            }: {
+                theme: ThemeType | undefined;
+                href: string;
+            }) => {
+                render(
+                    theme ? (
+                        <ThemeProvider theme={theme}>
+                            <Footer />
+                        </ThemeProvider>
+                    ) : (
+                        <Footer />
+                    )
+                );
+
+                expect(getAnchorElement("Contact").href).toBe(href);
+                expect(getAnchorElement("Feedback").href).toBe(href);
+            }
+        );
+
+        it("should merge custom contact and feedback links with theme defaults", () => {
+            render(
+                <Footer
+                    disclaimerLinks={{
+                        contact: { href: "https://test.com/contact" },
+                    }}
+                />
+            );
+
+            const contactLink = getAnchorElement("Contact");
+            expect(contactLink.href).toBe("https://test.com/contact");
+            expect(contactLink.target).toBe("_blank");
+            expect(getAnchorElement("Feedback").href).toBe(
+                "https://ask.gov.sg/lifesg/questions/new"
+            );
+        });
+
+        it("should render contact and feedback links before the other disclaimer links", () => {
+            render(
+                <Footer
+                    disclaimerLinks={{
+                        contact: { href: "https://test.com/contact" },
+                        feedback: {
+                            href: "https://test.com/feedback",
+                            target: "_blank",
+                        },
+                    }}
+                />
+            );
+
+            const contactLink = getAnchorElement("Contact");
+            const feedbackLink = getAnchorElement("Feedback");
+            expect(contactLink.href).toBe("https://test.com/contact");
+            expect(feedbackLink.href).toBe("https://test.com/feedback");
+            expect(feedbackLink.target).toBe("_blank");
+
+            const linkNames = screen
+                .getAllByRole("link")
+                .map((link) => link.textContent);
+            expect(linkNames).toEqual([
+                "Contact",
+                "Feedback",
+                "Privacy Statement",
+                "Terms of Use",
+                "Report Vulnerability",
+            ]);
+        });
+
+        it("should render contact or feedback independently", () => {
+            render(
+                <ThemeProvider theme="spf">
+                    <Footer
+                        disclaimerLinks={{
+                            feedback: { href: "https://test.com/feedback" },
+                        }}
+                    />
+                </ThemeProvider>
+            );
+
+            expect(getAnchorElement("Feedback")).toBeInTheDocument();
+            expect(
+                screen.queryByRole("link", { name: "Contact" })
+            ).not.toBeInTheDocument();
+        });
+
+        it("should not allow overriding of contact and feedback link text", () => {
+            const disclaimerLinks = {
+                contact: { children: "Reach us", href: "https://test.com/a" },
+                feedback: { children: "Tell us", href: "https://test.com/b" },
+            };
+
+            render(<Footer disclaimerLinks={disclaimerLinks} />);
+
+            expect(getAnchorElement("Contact")).toBeInTheDocument();
+            expect(getAnchorElement("Feedback")).toBeInTheDocument();
+            expect(screen.queryByText("Reach us")).not.toBeInTheDocument();
+            expect(screen.queryByText("Tell us")).not.toBeInTheDocument();
         });
     });
 

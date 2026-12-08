@@ -145,7 +145,9 @@ export const bottomSection = css`
     padding: ${Spacing["spacing-20"]} 0;
 
     [data-id="container"] {
+        flex-wrap: wrap;
         column-gap: ${Spacing["spacing-32"]};
+        row-gap: ${Spacing["spacing-16"]};
     }
 
     ${MediaQuery.MaxWidth.lg} {
@@ -154,13 +156,16 @@ export const bottomSection = css`
 
         [data-id="container"] {
             flex-direction: column;
+            /* copyright section already has its own top margin when stacked */
+            row-gap: 0;
         }
     }
 `;
 
 export const bottomSectionContent = css`
-    flex: 1 1 50%;
     display: flex;
+    flex-wrap: wrap;
+    row-gap: ${Spacing["spacing-8"]};
 
     ${MediaQuery.MaxWidth.lg} {
         flex-direction: column;
@@ -171,7 +176,13 @@ export const bottomSectionContent = css`
     }
 `;
 
+// sized to content so the copyright wraps below the links when both cannot fit on one row
+export const disclaimerSection = css`
+    flex: 1 1 auto;
+`;
+
 export const copyrightSection = css`
+    flex: 0 1 auto;
     justify-content: flex-end;
 
     ${MediaQuery.MaxWidth.lg} {
@@ -186,6 +197,8 @@ export const copyrightText = css`
 
 export const disclaimerTextLink = css`
     color: ${ComponentToken.Footer["disclaimer-link-colour-text"]};
+    white-space: nowrap;
+
     &:not(:last-child) {
         margin-right: ${Spacing["spacing-16"]};
     }

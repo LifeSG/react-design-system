@@ -40,6 +40,7 @@ You are also able to customise the logo, copyright text and disclaimerLinks. In 
 
 -   logo
 -   copyright text
+-   contact and feedback disclaimer links
 -   privacy disclaimer link
 
 <Canvas of={FooterStories.OtherCustomisations} />
@@ -48,14 +49,16 @@ You are also able to customise the logo, copyright text and disclaimerLinks. In 
 
 As the disclaimer links are mandated to be in the `Footer`, the component already comes with a predefined set of values.
 
+In line with the Digital Service Standards (DSS), it is recommended to provide both **Contact** and **Feedback** links. They are rendered before the other disclaimer links. Some themes come with predefined values for them. For other themes, provide them via the `contact` and `feedback` keys in `disclaimerLinks`.
+
 ## Predefined values
 
-|            | privacy                                   | termsOfUse                           | reportVulnerability                       |
-| ---------- | ----------------------------------------- | ------------------------------------ | ----------------------------------------- |
-| `children` | Privacy statement                         | Terms of use                         | Report vulnerability                      |
-| `href`     | https://www.life.gov.sg/privacy-statement | https://www.life.gov.sg/terms-of-use | https://tech.gov.sg/report\_vulnerability |
-| `rel`      | `noopener`                                | `noopener`                           | `noopener`                                |
-| `external` | `false`                                   | `false`                              | `true`                                    |
+|            | contact                                 | feedback                                | privacy                                   | termsOfUse                           | reportVulnerability                       |
+| ---------- | --------------------------------------- | --------------------------------------- | ----------------------------------------- | ------------------------------------ | ----------------------------------------- |
+| `children` | Contact                                 | Feedback                                | Privacy statement                         | Terms of use                         | Report vulnerability                      |
+| `href`     | https://ask.gov.sg/lifesg/questions/new | https://ask.gov.sg/lifesg/questions/new | https://www.life.gov.sg/privacy-statement | https://www.life.gov.sg/terms-of-use | https://tech.gov.sg/report\_vulnerability |
+| `rel`      | `noopener`                              | `noopener`                              | `noopener`                                | `noopener`                           | `noopener`                                |
+| `external` | `false`                                 | `false`                                 | `false`                                   | `false`                              | `true`                                    |
 
 > Refer to the Component API table below for more information on the properties
 

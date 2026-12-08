@@ -207,4 +207,29 @@ test.describe("Footer", () => {
             await compareScreenshot(story, "mount");
         });
     });
+
+    test.describe(() => {
+        test.beforeEach(async ({ story }) => {
+            await story.init("contact-feedback", {
+                mockedTimestamp: fixedTimestamp,
+            });
+        });
+
+        test("Contact and feedback links", async ({ story }) => {
+            await compareScreenshot(story, "mount");
+        });
+    });
+
+    test.describe(() => {
+        test.beforeEach(async ({ story }) => {
+            await story.init("contact-feedback", {
+                mockedTimestamp: fixedTimestamp,
+                size: "mobile",
+            });
+        });
+
+        test("Contact and feedback links mobile", async ({ story }) => {
+            await compareScreenshot(story, "mount");
+        });
+    });
 });

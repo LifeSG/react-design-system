@@ -7,6 +7,8 @@ import type { DisclaimerLinks } from "./types";
 
 /* Internally used.  Not to be exported */
 export interface InternalDisclaimerLinks {
+    contact?: TypographyLinkProps | undefined;
+    feedback?: TypographyLinkProps | undefined;
     privacy?: TypographyLinkProps | undefined;
     termsOfUse?: TypographyLinkProps | undefined;
     reportVulnerability?: TypographyLinkProps | undefined;
@@ -91,7 +93,27 @@ export class FooterHelper {
     ): InternalDisclaimerLinks {
         const defaultDisclaimerLinks =
             getDefaultDisclaimerLinks(resourceScheme);
+        const contact =
+            defaultDisclaimerLinks.contact || customDisclaimerLinks?.contact;
+        const feedback =
+            defaultDisclaimerLinks.feedback || customDisclaimerLinks?.feedback;
+
         return {
+            // not every theme has defaults, only rendered when a default or custom value exists
+            ...(contact && {
+                contact: {
+                    ...defaultDisclaimerLinks.contact,
+                    ...customDisclaimerLinks?.contact,
+                    children: "Contact",
+                },
+            }),
+            ...(feedback && {
+                feedback: {
+                    ...defaultDisclaimerLinks.feedback,
+                    ...customDisclaimerLinks?.feedback,
+                    children: "Feedback",
+                },
+            }),
             privacy: {
                 ...defaultDisclaimerLinks.privacy,
                 ...(customDisclaimerLinks && customDisclaimerLinks.privacy
