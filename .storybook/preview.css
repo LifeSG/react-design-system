@@ -80,6 +80,11 @@ Docs table overrides
 -----------------------------------------------------------------------------
 */
 
+/* Removes the default alternating row background for tables within .no-row-stripes */
+.no-row-stripes table tr:nth-of-type(n) {
+    background-color: transparent;
+}
+
 .docblock-argstable-body tr[title] span {
     font-size: 0.875rem;
     text-transform: none;
