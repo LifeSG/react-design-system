@@ -129,6 +129,8 @@ import { Colour, Spacing } from "@lifesg/react-design-system/theme";
 -   `Form.*` fields: `label` always required; `errorMessage` only after validation fails; `readOnly` on review screens, not `disabled`
 -   Never hardcode `px` values — always use `Spacing` tokens
 -   All `Form.*` components import from `@lifesg/react-design-system/form`
+-   Headings are semibold — every `Typography.Heading*` passes `weight="semibold"` (the component default is regular); use another weight only when asked
+-   `Card` has built-in padding (`spacing-16` / `spacing-32`) — never add padding to a wrapper inside it; to change it, override `padding` via `className` on the `Card`
 
 ---
 
@@ -159,6 +161,7 @@ This skill is self-contained — all resource files live under `./resources/` re
 | Symptom                                        | Fix                                                                                                                                                                                                        |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No styles / wrong fonts                        | Read `./resources/setup/setup.md` — `main.css` CDN link or theme CSS import is likely missing                                                                                                              |
+| Headings look too light                        | Pass `weight="semibold"` — Typography defaults to `regular`                                                                                                                                                |
 | Footer doesn't stick to bottom on short pages  | Apply a `className` to `ThemeProvider` and target that selector with `display: flex; flex-direction: column; flex: 1`                                                                                      |
 | Responsive breakpoint rules don't fire         | Using `:where(body.fds-breakpoint-*)` — replace with `:global(body.fds-breakpoint-*)` so CSS Modules doesn't scope the class                                                                               |
 | Theme CSS not loading                          | Vite resolves `node_modules` CSS automatically; other tools need CSS resolver config                                                                                                                       |
