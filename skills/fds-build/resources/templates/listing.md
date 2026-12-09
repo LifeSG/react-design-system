@@ -100,10 +100,6 @@ On mobile the `Filter` sidebar automatically collapses into a button that opens 
     align-items: center;
 }
 
-.cardBody {
-    padding: var(--fds-spacing-24);
-}
-
 .paginationWrapper {
     display: flex;
     justify-content: center;
@@ -376,16 +372,12 @@ export default function ListingPage() {
                                         {/* Card list */}
                                         {pageRows.map((item) => (
                                             <Card key={item.id}>
-                                                <div
-                                                    className={styles.cardBody}
-                                                >
-                                                    <Typography.HeadingSM>
-                                                        {item.title}
-                                                    </Typography.HeadingSM>
-                                                    <Typography.BodyMD>
-                                                        {item.description}
-                                                    </Typography.BodyMD>
-                                                </div>
+                                                <Typography.HeadingSM weight="semibold">
+                                                    {item.title}
+                                                </Typography.HeadingSM>
+                                                <Typography.BodyMD>
+                                                    {item.description}
+                                                </Typography.BodyMD>
                                             </Card>
                                         ))}
 

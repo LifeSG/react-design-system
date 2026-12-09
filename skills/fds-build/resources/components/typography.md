@@ -4,7 +4,18 @@ Import: `import { Typography } from "@lifesg/react-design-system/typography"`
 
 ## When to use
 
-Use Typography components to render text content — headings, paragraphs, and links. Do not use for parent containers that have text children; use Font tokens instead (see `foundations/typography.md`).
+Use Typography components to render text content — headings, paragraphs, and links. Do not use for parent containers that have text children; use Font tokens instead (see `foundations/tokens.md`).
+
+## Heading weight — always semibold
+
+All Typography components default to `weight="regular"`, headings included. Unless the design calls for another weight, **every heading must pass `weight="semibold"`**:
+
+```tsx
+<Typography.HeadingXL as="h1" weight="semibold">Page title</Typography.HeadingXL>
+<Typography.HeadingMD weight="semibold">Section title</Typography.HeadingMD>
+```
+
+Use `weight="regular"` (or another weight) on a heading only when the user explicitly asks for it. Body and link text stay `regular` unless emphasis is needed.
 
 ## Sub-components
 
@@ -36,7 +47,7 @@ Use Typography components to render text content — headings, paragraphs, and l
 import { Typography } from "@lifesg/react-design-system/typography";
 
 <>
-    <Typography.HeadingXL>Page title</Typography.HeadingXL>
+    <Typography.HeadingXL weight="semibold">Page title</Typography.HeadingXL>
     <Typography.BodyBL paragraph>
         Supporting body text for the section. Use{" "}
         <Typography.LinkMD href="/learn-more">
@@ -68,12 +79,13 @@ import { Typography } from "@lifesg/react-design-system/typography";
 ## Rules
 
 -   Default HTML elements: `HeadingXXL` → `h1`, `HeadingXL` → `h2`, `HeadingLG` → `h3`, `HeadingMD` → `h4`.
--   Text color is not set by the component — apply via `styled()` using Colour tokens.
+-   Every `Heading*` passes `weight="semibold"` unless the user asks for a different weight.
+-   Colour is built in: Heading and Body components use `--fds-colour-text`; Link components use `--fds-colour-hyperlink`, switching to `--fds-colour-text-hover` on hover, active and focus. Only override when the design needs a different colour — use a CSS Module `className` with `var(--fds-colour-*)` tokens.
 -   Do not pass `color` as a prop — `TypographyProps` extends `HTMLAttributes` and forwards the value to the DOM, triggering a React warning.
 -   Do not use Typography for parent containers — use Font tokens instead.
 -   Heading components render default HTML elements — use the `as` prop when visual size and reading order don't match.
 -   Heading levels must be sequential (h1 → h2 → h3) — never skip levels.
--   Apply text color via `styled()` using Colour tokens — never pass `color` as a prop.
+-   Do not re-apply `--fds-colour-text` or `--fds-colour-hyperlink` — they are already the defaults.
 -   Use the `weight` prop to adjust emphasis, not opacity.
 -   Links are underlined by default — use `underlineStyle="none"` only when context makes the link obvious.
 -   Always use the `external` prop for links that navigate outside the domain.
@@ -81,6 +93,7 @@ import { Typography } from "@lifesg/react-design-system/typography";
 ## Anti-patterns
 
 -   Passing `color` directly as a prop — it forwards a Colour object to the DOM and triggers a React warning.
+-   Leaving out `weight` on a heading — it renders regular weight. Pass `weight="semibold"`.
 -   Skipping heading levels for visual sizing — use the `as` prop instead.
 -   Using `<h1>` raw HTML inside a Typography component instead of `as="h1"`.
 -   Using Typography on a container element to inherit font styles — use Font tokens.

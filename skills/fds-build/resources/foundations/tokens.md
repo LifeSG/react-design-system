@@ -310,7 +310,7 @@ Base-4 system
 | `spacing-12`  | 12px  | Occasional   | Tight component gaps                    |
 | `spacing-16`  | 16px  | **Dominant** | List items, form fields, component gaps |
 | `spacing-20`  | 20px  | Occasional   | Medium-small spacing                    |
-| `spacing-24`  | 24px  | **Dominant** | Card padding, section gaps              |
+| `spacing-24`  | 24px  | **Dominant** | Section gaps, custom panel padding      |
 | `spacing-32`  | 32px  | Common       | Large spacing, section padding          |
 | `spacing-40`  | 40px  | Occasional   | Extra-large spacing                     |
 | `spacing-48`  | 48px  | Occasional   | Page-level vertical rhythm              |
@@ -368,7 +368,9 @@ Use `Typography.*` components for all rendered text.
 Use the `as` prop when visual size and semantic heading level don't match:
 
 ```tsx
-<Typography.HeadingLG as="h2">Section title</Typography.HeadingLG>
+<Typography.HeadingLG weight="semibold" as="h2">
+    Section title
+</Typography.HeadingLG>
 ```
 
 Heading levels must be sequential (h1 → h2 → h3) — never skip levels.

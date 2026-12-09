@@ -22,7 +22,7 @@ Navbar
       └─ Layout.ColDiv xxsCols={12} lgCols={8}
          │  flex column · gap: spacing-32
          ├─ pageHeadingBlock (flex column · gap: 16)
-         │  ├─ h1
+         │  ├─ Typography.HeadingXL as="h1" weight="semibold"
          │  └─ p (optional)
          ├─ div (form content)
          │  └─ Form fields (built-in margin-bottom: 32)
@@ -258,6 +258,7 @@ import { Form } from "@lifesg/react-design-system/form";
 import { ProgressIndicator } from "@lifesg/react-design-system/progress-indicator";
 import { Layout } from "@lifesg/react-design-system/layout";
 import { Alert } from "@lifesg/react-design-system/alert";
+import { Typography } from "@lifesg/react-design-system/typography";
 import FormNav from "./FormNav";
 import styles from "./FormPage.module.css";
 
@@ -334,8 +335,10 @@ export default function FormPage() {
                 className={styles.formColDiv}
             >
                 <div className={styles.pageHeadingBlock}>
-                    <h1 className={styles.pageTitle}>{STEPS[step]}</h1>
-                    {/* <p className={styles.pageDescription}>Optional description</p> */}
+                    <Typography.HeadingXL as="h1" weight="semibold">
+                        {STEPS[step]}
+                    </Typography.HeadingXL>
+                    {/* <Typography.BodyBL>Optional description</Typography.BodyBL> */}
                 </div>
 
                 {submitError && <Alert type="error">{submitError}</Alert>}
@@ -408,14 +411,6 @@ export default function FormPage() {
     display: flex;
     flex-direction: column;
     gap: var(--fds-spacing-16);
-}
-
-.pageTitle {
-    margin: 0;
-}
-
-.pageDescription {
-    margin: 0;
 }
 ```
 

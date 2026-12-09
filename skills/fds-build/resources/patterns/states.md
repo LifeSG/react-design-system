@@ -66,7 +66,7 @@ import { Spacing } from "@lifesg/react-design-system/theme";
         padding: `${Spacing["spacing-64"]} ${Spacing["spacing-32"]}`,
     }}
 >
-    <Typography.HeadingSM>No items yet</Typography.HeadingSM>
+    <Typography.HeadingSM weight="semibold">No items yet</Typography.HeadingSM>
     <Typography.BodyBL>
         Get started by creating your first item
     </Typography.BodyBL>
@@ -89,7 +89,9 @@ import { Spacing } from "@lifesg/react-design-system/theme";
         padding: `${Spacing["spacing-64"]} ${Spacing["spacing-32"]}`,
     }}
 >
-    <Typography.HeadingSM>No results found</Typography.HeadingSM>
+    <Typography.HeadingSM weight="semibold">
+        No results found
+    </Typography.HeadingSM>
     <Typography.BodyBL>Try adjusting your search or filters</Typography.BodyBL>
     <Button
         styleType="secondary"
@@ -159,8 +161,10 @@ import { Spacing } from "@lifesg/react-design-system/theme";
         padding: `${Spacing["spacing-64"]} ${Spacing["spacing-32"]}`,
     }}
 >
-    <Typography.HeadingXL>404</Typography.HeadingXL>
-    <Typography.HeadingSM>Page not found</Typography.HeadingSM>
+    <Typography.HeadingXL weight="semibold">404</Typography.HeadingXL>
+    <Typography.HeadingSM weight="semibold">
+        Page not found
+    </Typography.HeadingSM>
     <Typography.BodyBL>
         The page you're looking for doesn't exist or has been moved
     </Typography.BodyBL>
@@ -182,7 +186,7 @@ import { Spacing } from "@lifesg/react-design-system/theme";
         padding: `${Spacing["spacing-64"]} ${Spacing["spacing-32"]}`,
     }}
 >
-    <Typography.HeadingSM>Access denied</Typography.HeadingSM>
+    <Typography.HeadingSM weight="semibold">Access denied</Typography.HeadingSM>
     <Typography.BodyBL>
         You don't have permission to view this page
     </Typography.BodyBL>
@@ -236,7 +240,7 @@ import { Spacing } from "@lifesg/react-design-system/theme";
         padding: `${Spacing["spacing-64"]} ${Spacing["spacing-32"]}`,
     }}
 >
-    <Typography.HeadingMD>
+    <Typography.HeadingMD weight="semibold">
         Application submitted successfully
     </Typography.HeadingMD>
     <Typography.BodyBL>Your application is being processed</Typography.BodyBL>

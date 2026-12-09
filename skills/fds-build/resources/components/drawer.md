@@ -35,7 +35,10 @@ const FilterDrawer = () => {
                 onOverlayClick={handleClose}
             >
                 <div style={{ padding: "1.5rem" }}>
-                    <Typography.HeadingMD style={{ marginBottom: "0.75rem" }}>
+                    <Typography.HeadingMD
+                        weight="semibold"
+                        style={{ marginBottom: "0.75rem" }}
+                    >
                         Category
                     </Typography.HeadingMD>
                     <Typography.BodyBL style={{ marginBottom: "2rem" }}>
