@@ -268,6 +268,38 @@ describe("Button", () => {
             expect(onClickMock).not.toHaveBeenCalled();
         });
     });
+
+    it("should not submit a parent form when clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Button>Click</Button>
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Click" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it("should submit a parent form when type is submit", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Button type="submit">Submit</Button>
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
 });
 
 // =============================================================================

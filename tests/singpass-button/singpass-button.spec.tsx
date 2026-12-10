@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import React from "react";
 import { SingpassButton } from "src/singpass-button";
 
@@ -54,5 +54,21 @@ describe("SingpassButton", () => {
                 "custom-class"
             );
         });
+    });
+
+    it("should not submit a parent form when clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <SingpassButton />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button"));
+
+        expect(onSubmit).not.toHaveBeenCalled();
     });
 });

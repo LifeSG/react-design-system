@@ -155,6 +155,7 @@ export default defineConfig([
             },
         },
         rules: {
+            "react/button-has-type": "error",
             "react/no-unknown-property": [
                 "error",
                 {
@@ -206,6 +207,10 @@ export default defineConfig([
                 ...globals.jest,
             },
         },
+        rules: {
+            // test fixtures are never rendered inside a consumer's form
+            "react/button-has-type": "off",
+        },
     },
 
     // NextJS app specific rules
@@ -215,6 +220,7 @@ export default defineConfig([
             local: localRules,
         },
         rules: {
+            "react/button-has-type": "off",
             "local/import-path-preferences": "error",
             "no-restricted-syntax": [
                 "error",

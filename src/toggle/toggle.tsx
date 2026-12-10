@@ -281,6 +281,7 @@ export const Toggle = ({
         return (
             collapsible && (
                 <button
+                    type="button"
                     className={clsx(
                         styles.expandButton,
                         disabled

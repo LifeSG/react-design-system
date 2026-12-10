@@ -194,6 +194,7 @@ function Component(
         return (
             <h3 aria-level={itemHeadingLevel}>
                 <button
+                    type="button"
                     data-testid={`${testId}-expand-collapse-button`}
                     onClick={
                         collapsible ? handleExpandCollapseClick : undefined

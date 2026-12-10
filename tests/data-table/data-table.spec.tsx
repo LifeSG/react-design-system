@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { DataTable } from "src/data-table";
@@ -842,5 +842,29 @@ describe("DataTable", () => {
 
             expect(screen.getByText("Selected")).toBeInTheDocument();
         });
+    });
+
+    it("should not submit a parent form when a clickable header button is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <DataTable
+                    headers={[
+                        { fieldKey: "title", label: "Title", clickable: true },
+                    ]}
+                    rows={MOCK_ROWS}
+                    onHeaderClick={jest.fn()}
+                    data-testid="data-table"
+                />
+            </form>
+        );
+
+        const header = screen.getByTestId("data-table-header-title");
+        fireEvent.click(header.querySelector("button") as HTMLElement);
+
+        expect(onSubmit).not.toHaveBeenCalled();
     });
 });

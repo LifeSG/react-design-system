@@ -328,6 +328,7 @@ export const DataTable = ({
                 {(clickable || isSortable) && (
                     <VisuallyHidden>
                         <button
+                            type="button"
                             onClick={(event) =>
                                 handleHeaderButtonClick(event, fieldKey)
                             }

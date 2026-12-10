@@ -24,6 +24,7 @@ const Component = (
                 focusHighlight && styles.highlight,
                 className
             )}
+            // eslint-disable-next-line react/button-has-type -- type is a prop, defaulting to "button"
             type={type}
             {...otherProps}
         >
