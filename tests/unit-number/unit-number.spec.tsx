@@ -31,6 +31,21 @@ describe("UnitNumberInput", () => {
         expect(screen.queryByTestId("unit-input")).toHaveValue("03");
     });
 
+    it("should expose only the spoken phrase for the read-only value", () => {
+        render(<UnitNumberInput value="12-345" readOnly />);
+
+        const display = screen.getByTestId("readonly-display");
+        const visible = Array.from(display.children).filter(
+            (el) => el.textContent !== "Hash 1 2 Dash 3 4 5"
+        );
+
+        expect(visible.map((el) => el.textContent)).toEqual(["12", "-", "345"]);
+        visible.forEach((el) =>
+            expect(el).toHaveAttribute("aria-hidden", "true")
+        );
+        expect(display).toHaveTextContent("Hash 1 2 Dash 3 4 5");
+    });
+
     describe("change handling", () => {
         it("should convert letters to uppercase and preserve caret position", async () => {
             render(<UnitNumberInput />);

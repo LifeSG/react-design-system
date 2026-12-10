@@ -1,7 +1,6 @@
 import styled, { css } from "styled-components";
 import { Input } from "../input";
-import { LabelAddonContainer } from "../input-group/input-group.style";
-import { Colour } from "../theme";
+import { Colour, Spacing } from "../theme";
 import { Typography } from "../typography";
 
 // =============================================================================
@@ -15,30 +14,49 @@ interface LabelStyleProps {
 // =============================================================================
 // STYLING
 // =============================================================================
-export const HashContainer = styled(LabelAddonContainer)`
-    margin-right: 0.5rem;
-`;
-
 export const FloorInput = styled(Input)`
-    width: 2.5rem;
+    @supports (field-sizing: content) {
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 1ch;
+
+        input {
+            field-sizing: content;
+            width: auto;
+            min-width: 2ch;
+        }
+    }
+
+    @supports not (field-sizing: content) {
+        width: 2.5rem;
+    }
 
     input {
         text-align: center;
     }
 `;
 
-export const UnitInput = styled(FloorInput)`
-    // Cheat to balance the placeholder look while ensuring enough width
-    margin-left: 0.5rem;
-    width: 6rem;
+export const UnitInput = styled(Input)`
+    @supports (field-sizing: content) {
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 1ch;
 
-    input {
-        text-align: left;
+        input {
+            field-sizing: content;
+            width: auto;
+            min-width: 6rem;
+        }
+    }
+
+    @supports not (field-sizing: content) {
+        width: 6rem;
     }
 `;
 
 export const UnitNumberDivider = styled(Typography.BodyBL)<LabelStyleProps>`
-    margin: 0 0.25rem;
+    margin: 0;
+    padding: 0 ${Spacing["spacing-8"]};
     ${(props) => {
         if (props.$inactive) {
             return css`
