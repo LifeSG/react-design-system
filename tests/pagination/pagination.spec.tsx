@@ -896,4 +896,36 @@ describe("Pagination", () => {
             });
         });
     });
+
+    it("should not submit a parent form when a page number is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Pagination totalItems={30} activePage={1} />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "page 2 of 3" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it("should not submit a parent form when a page number is clicked with many pages", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Pagination totalItems={500} activePage={1} />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "page 2 of 50" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });

@@ -104,4 +104,25 @@ describe("Toast", () => {
 
         expect(screen.getByRole("alert")).toHaveClass("custom-toast-class");
     });
+
+    it("should not submit a parent form when the action button is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Toast
+                    type="success"
+                    title="Title"
+                    label="Body"
+                    actionButton={{ label: "Undo", onClick: jest.fn() }}
+                />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });

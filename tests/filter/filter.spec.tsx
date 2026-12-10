@@ -579,6 +579,23 @@ describe("FilterModal", () => {
         fireEvent.click(screen.getByText("Done"));
         expect(mockOnDone).toHaveBeenCalled();
     });
+
+    it("should not submit a parent form when Done is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <FilterModal onDone={jest.fn()} />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+        fireEvent.click(screen.getByRole("button", { name: "Done" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 describe("Filter.Page", () => {

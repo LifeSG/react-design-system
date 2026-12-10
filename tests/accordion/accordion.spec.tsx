@@ -652,6 +652,26 @@ describe("Accordion", () => {
             ).toBeInTheDocument();
         });
     });
+
+    it("should not submit a parent form when a non-collapsible item header is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Accordion>
+                    <Accordion.Item title="Title" collapsible={false}>
+                        <div>Content</div>
+                    </Accordion.Item>
+                </Accordion>
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Title" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 // =============================================================================
