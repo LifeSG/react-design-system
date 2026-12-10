@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { VisuallyHidden, concatIds } from "../shared/accessibility";
+import { LabelAddonContainer } from "../input-group/input-group.style";
 import { InputWrapper } from "../shared/input-wrapper/input-wrapper";
 import { StringHelper, useId, useNextInputState } from "../util";
 import { UnitNumberInputProps } from "./types";
 import {
     FloorInput,
-    HashContainer,
     ReadOnlyContainer,
     ReadOnlyLabel,
     UnitInput,
@@ -382,9 +382,11 @@ export const UnitNumberInput = ({
                 aria-describedby={ariaDescribedBy}
                 aria-invalid={ariaInvalid}
             >
-                <ReadOnlyLabel>{displayValueArr[0]}</ReadOnlyLabel>
-                <UnitNumberDivider>-</UnitNumberDivider>
-                <ReadOnlyLabel>{displayValueArr[1]}</ReadOnlyLabel>
+                <ReadOnlyLabel aria-hidden>{displayValueArr[0]}</ReadOnlyLabel>
+                <UnitNumberDivider inline aria-hidden>
+                    -
+                </UnitNumberDivider>
+                <ReadOnlyLabel aria-hidden>{displayValueArr[1]}</ReadOnlyLabel>
                 <VisuallyHidden>{liveMessageForReadOnly}</VisuallyHidden>
             </ReadOnlyContainer>
         );
@@ -401,13 +403,13 @@ export const UnitNumberInput = ({
             tabIndex={-1}
             onBlur={handleNodeBlur}
         >
-            <HashContainer
+            <LabelAddonContainer
                 data-testid="addon"
                 $disabled={disabled}
                 $readOnly={readOnly}
             >
                 #
-            </HashContainer>
+            </LabelAddonContainer>
             {readOnly && value ? renderReadOnly(value) : renderInputs()}
         </InputWrapper>
     );
