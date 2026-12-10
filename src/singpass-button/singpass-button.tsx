@@ -33,6 +33,7 @@ const Component = (props: SingpassButtonProps, ref: SingpassButtonRef) => {
     return (
         <button
             ref={ref}
+            type="button"
             data-testid={testId}
             {...otherProps}
             aria-label="Log in with Singpass"

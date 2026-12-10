@@ -108,6 +108,7 @@ export const BasicButton = forwardRef<HTMLButtonElement, BasicButtonProps>(
         return (
             <button
                 ref={ref}
+                type="button"
                 className={clsx(styles.basicButton, className)}
                 {...props}
             />
@@ -124,6 +125,7 @@ export const ClearButton = forwardRef<HTMLButtonElement, BasicButtonProps>(
         return (
             <button
                 ref={ref}
+                type="button"
                 className={clsx(styles.clearButton, className)}
                 {...props}
             >

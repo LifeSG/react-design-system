@@ -75,6 +75,7 @@ const Component = (props: ButtonProps, ref: ButtonRef) => {
     return (
         <button
             ref={ref}
+            type="button"
             data-testid={otherProps["data-testid"] || "button"}
             disabled={disabled && !focusableWhenDisabled}
             aria-disabled={disabled}

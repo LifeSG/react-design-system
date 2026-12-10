@@ -26,6 +26,7 @@ const Component = (
     return (
         <button
             ref={ref}
+            // eslint-disable-next-line react/button-has-type -- type is a prop, defaulting to "button"
             type={type}
             aria-disabled={disabled}
             disabled={isNativeDisabled}

@@ -211,6 +211,7 @@ const Component = (
             if (totalPages <= totalRange) {
                 return (
                     <button
+                        type="button"
                         key={pageIndex}
                         onClick={() => handlePaginationItemClick(pageIndex)}
                         className={clsx(
@@ -256,6 +257,7 @@ const Component = (
             if (paginationStart || paginationMiddle || paginationEnd) {
                 return (
                     <button
+                        type="button"
                         key={pageIndex}
                         onClick={() => handlePaginationItemClick(pageIndex)}
                         className={clsx(
