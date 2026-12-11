@@ -129,7 +129,9 @@ export const Label = styled.div<LabelStyleProps>`
     }}
 `;
 
-export const BoldLabel = styled.button<LabelStyleProps>`
+export const BoldLabel = styled.button.attrs({
+    type: "button",
+})<LabelStyleProps>`
     ${buttonBase}
     ${Font["body-baseline-semibold"]}
     color: ${Colour["text-primary"]};

@@ -175,7 +175,9 @@ export const TextWrapper = styled.div<StyleProps>`
     }}
 `;
 
-export const ShowMoreButton = styled.button<StyleProps>`
+export const ShowMoreButton = styled.button.attrs({
+    type: "button",
+})<StyleProps>`
     ${(props) => {
         if (props.$sizeType === "small")
             return css`

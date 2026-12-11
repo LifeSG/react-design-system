@@ -17,6 +17,7 @@ export const Tag = ({
             $type={type}
             $color={colorType}
             $interactive={interactive}
+            {...(interactive && { type: "button" })}
             {...otherProps}
         >
             {iconPosition === "left" &&

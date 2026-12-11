@@ -122,7 +122,7 @@ export const StyledIconButton = styled(ClickableIcon)`
     }
 `;
 
-export const ActionButton = styled.button`
+export const ActionButton = styled.button.attrs({ type: "button" })`
     display: flex;
     align-items: center;
     gap: ${Spacing["spacing-4"]};
@@ -137,7 +137,7 @@ export const ActionButton = styled.button`
     cursor: pointer;
 `;
 
-export const AccessibleBannerButton = styled.button`
+export const AccessibleBannerButton = styled.button.attrs({ type: "button" })`
     clip: rect(0 0 0 0);
     clip-path: inset(50%);
     height: 1px;

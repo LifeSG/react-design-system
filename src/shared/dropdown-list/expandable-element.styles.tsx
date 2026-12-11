@@ -61,7 +61,9 @@ export const Selector = styled.div<StyleProps>`
  * pseudo-element is stretched over the whole selector, so that the click
  * target and focus ring cover it
  */
-export const ComboboxButton = styled.button<StyleProps>`
+export const ComboboxButton = styled.button.attrs({
+    type: "button",
+})<StyleProps>`
     display: flex;
     flex: 1;
     align-items: center;
