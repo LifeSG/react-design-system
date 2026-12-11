@@ -1,10 +1,11 @@
 import throttle from "lodash/throttle";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { useMediaQuery } from "react-responsive";
 import { ThemeContext } from "styled-components";
 import { VisuallyHidden, inertValue } from "../shared/accessibility";
 import { Breakpoint } from "../theme";
+import { useEventListener } from "../util";
 import { TimeHelper } from "../util/time-helper";
 import {
     Countdown,
@@ -90,17 +91,14 @@ export const CountdownTimer = ({
     }, [isMobile, offset?.top, mobileOffset?.top]);
 
     useEffect(() => {
-        if (wrapperRef.current) {
-            const handleResize = throttle(handleWindowResize, 300);
-            handleWindowResize();
-
-            window.addEventListener("resize", handleResize);
-
-            return () => {
-                window.removeEventListener("resize", handleResize);
-            };
-        }
+        handleWindowResize();
     }, [wrapperRef.current]);
+
+    const throttledResizeHandler = useMemo(
+        () => throttle(() => handleWindowResize(), 300),
+        []
+    );
+    useEventListener("resize", throttledResizeHandler);
 
     // Announcements
     useEffect(() => {

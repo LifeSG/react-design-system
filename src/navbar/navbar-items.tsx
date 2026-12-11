@@ -3,7 +3,7 @@ import { Menu as DesktopMenu } from "../menu";
 import { TypographyWeight } from "../typography";
 import { Menu as MobileMenu } from "./menu";
 
-import { useId } from "../util";
+import { useEventListener, useId } from "../util";
 import {
     ChevronIcon,
     ChevronIconDesktop,
@@ -77,22 +77,19 @@ export const NavbarItems = <T,>({
         setSelectedIndex(initialExpandedItemIndex);
     }, [mobile, initialExpandedItemIndex]);
 
-    useEffect(() => {
-        if (mobile) return;
-
-        const handleClickOutside = (event: MouseEvent) => {
+    useEventListener(
+        "click",
+        (event) => {
             if (
                 listRef.current &&
                 !listRef.current.contains(event.target as Node)
             ) {
                 setSelectedIndex(null);
             }
-        };
-        document.addEventListener("click", handleClickOutside, true);
-        return () => {
-            document.removeEventListener("click", handleClickOutside, true);
-        };
-    }, [mobile]);
+        },
+        mobile ? null : "document",
+        true
+    );
 
     // =============================================================================
     // EVENT HANDLERS

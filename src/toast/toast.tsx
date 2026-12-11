@@ -11,6 +11,7 @@ import { useMediaQuery } from "react-responsive";
 import { ThemeContext } from "styled-components";
 import { VisuallyHidden, inertValue } from "../shared/accessibility";
 import { Breakpoint } from "../theme";
+import { useEventListener } from "../util";
 import {
     ActionButton,
     ContentWrapper,
@@ -74,21 +75,18 @@ export const Toast = ({
         return () => clearTimeout(timeout);
     }, [autoDismiss]);
 
-    useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
+    useEventListener(
+        "keydown",
+        (event) => {
             if (
                 event.key === "Escape" &&
                 toastRef.current?.contains(document.activeElement)
             ) {
                 handleDismiss();
             }
-        };
-
-        document.addEventListener("keydown", handleKeyDown);
-        return () => {
-            document.removeEventListener("keydown", handleKeyDown);
-        };
-    }, []);
+        },
+        "document"
+    );
 
     // =============================================================================
     // EVENT HANDLERS
