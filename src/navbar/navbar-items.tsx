@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu as DesktopMenu } from "../menu";
 import { ClickableIcon } from "../shared/clickable-icon";
 import type { TypographyWeight } from "../typography";
-import { useId } from "../util";
+import { useEventListener, useId } from "../util";
 import { Menu as MobileMenu } from "./menu";
 import * as styles from "./navbar-items.styles";
 import type {
@@ -85,22 +85,19 @@ export const NavbarItems = <T,>({
         setSelectedIndex(initialExpandedItemIndex);
     }, [mobile, initialExpandedItemIndex]);
 
-    useEffect(() => {
-        if (mobile) return;
-
-        const handleClickOutside = (event: MouseEvent) => {
+    useEventListener(
+        "click",
+        (event) => {
             if (
                 listRef.current &&
                 !listRef.current.contains(event.target as Node)
             ) {
                 setSelectedIndex(null);
             }
-        };
-        document.addEventListener("click", handleClickOutside, true);
-        return () => {
-            document.removeEventListener("click", handleClickOutside, true);
-        };
-    }, [mobile]);
+        },
+        mobile ? null : "document",
+        true
+    );
 
     // =============================================================================
     // EVENT HANDLERS

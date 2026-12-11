@@ -14,6 +14,7 @@ import { inertValue, VisuallyHidden } from "../shared/accessibility";
 import { ClickableIcon } from "../shared/clickable-icon";
 import { useMaxWidthMediaQuery } from "../theme";
 import { Typography } from "../typography";
+import { useEventListener } from "../util";
 import * as styles from "./toast.styles";
 import type { ToastProps } from "./types";
 
@@ -72,21 +73,18 @@ export const Toast = ({
         return () => clearTimeout(timeout);
     }, [autoDismiss, autoDismissTime]);
 
-    useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
+    useEventListener(
+        "keydown",
+        (event) => {
             if (
                 event.key === "Escape" &&
                 toastRef.current?.contains(document.activeElement)
             ) {
                 handleDismiss();
             }
-        };
-
-        document.addEventListener("keydown", handleKeyDown);
-        return () => {
-            document.removeEventListener("keydown", handleKeyDown);
-        };
-    }, []);
+        },
+        "document"
+    );
 
     // =============================================================================
     // EVENT HANDLERS

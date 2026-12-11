@@ -5,7 +5,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { ClickableIcon } from "../shared/clickable-icon";
 import { useApplyStyle } from "../theme";
-import { mergeRefs } from "../util";
+import { mergeRefs, useEventListener } from "../util";
 import { Brand } from "./brand";
 import * as styles from "./drawer.styles";
 import { NavSeparator } from "./nav-separator";
@@ -85,12 +85,9 @@ const Component = (
     // =============================================================================
     useEffect(() => {
         handleResize();
-        window.addEventListener("resize", handleResize);
-
-        return () => {
-            window.removeEventListener("resize", handleResize);
-        };
     }, []);
+
+    useEventListener("resize", handleResize);
 
     // Focus management when drawer opens
     useLayoutEffect(() => {

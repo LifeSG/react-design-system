@@ -1,7 +1,7 @@
 import { ClockIcon } from "@lifesg/react-icons";
 import clsx from "clsx";
 import throttle from "lodash/throttle";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 import { inertValue, VisuallyHidden } from "../shared/accessibility";
@@ -10,7 +10,7 @@ import {
     useApplyStyle,
     useMaxWidthMediaQuery,
 } from "../theme";
-import { useIsMounted } from "../util";
+import { useEventListener, useIsMounted } from "../util";
 import { TimeHelper } from "../util/time-helper";
 import * as styles from "./countdown-timer.styles";
 import type { CountdownTimerProps } from "./types";
@@ -112,18 +112,15 @@ export const CountdownTimer = ({
     }, [isMobile, offset?.top, mobileOffset?.top]);
 
     useEffect(() => {
-        if (wrapperRef.current) {
-            const handleResize = throttle(handleWindowResize, 300);
-            handleWindowResize();
-
-            window.addEventListener("resize", handleResize);
-
-            return () => {
-                window.removeEventListener("resize", handleResize);
-            };
-        }
+        handleWindowResize();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [wrapperRef.current]);
+
+    const throttledResizeHandler = useMemo(
+        () => throttle(() => handleWindowResize(), 300),
+        []
+    );
+    useEventListener("resize", throttledResizeHandler);
 
     // Announcements
     useEffect(() => {
