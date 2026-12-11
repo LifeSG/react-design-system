@@ -18,7 +18,9 @@ export interface MainStyleProps {
     $buttonIsDanger?: boolean;
 }
 
-export const Main = styled.button<MainStyleProps>`
+export const Main = styled.button.attrs(({ type }) => ({
+    type: type ?? "button",
+}))<MainStyleProps>`
     padding: ${Spacing["spacing-8"]} ${Spacing["spacing-16"]};
     min-width: 4rem;
     border: ${Border["width-010"]} ${Border["solid"]} transparent;

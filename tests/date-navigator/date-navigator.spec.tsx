@@ -251,4 +251,25 @@ describe("DateNavigator", () => {
             expect(calendarDropdown).toBeInTheDocument();
         });
     });
+
+    it("should not submit a parent form when the arrows are clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <DateNavigator
+                    selectedDate={today}
+                    onLeftArrowClick={onLeftArrowClick}
+                    onRightArrowClick={onRightArrowClick}
+                />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Previous day" }));
+        fireEvent.click(screen.getByRole("button", { name: "Next day" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });

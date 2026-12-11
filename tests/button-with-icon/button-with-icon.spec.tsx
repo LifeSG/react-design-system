@@ -134,6 +134,24 @@ describe("ButtonWithIcon", () => {
         expect(icon).not.toBeInTheDocument();
         expect(spinner).toBeInTheDocument();
     });
+
+    it("should not submit a parent form when clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <ButtonWithIcon.Default icon={<PlaceholderIcon />}>
+                    {BUTTON_TEXT}
+                </ButtonWithIcon.Default>
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: BUTTON_TEXT }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 // =============================================================================

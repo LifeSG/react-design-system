@@ -33,7 +33,7 @@ export const Item = styled.li`
     }
 `;
 
-export const CardButton = styled.button`
+export const CardButton = styled.button.attrs({ type: "button" })`
     appearance: none;
     padding: 0;
     background: none;

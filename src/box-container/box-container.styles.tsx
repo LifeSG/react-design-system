@@ -131,7 +131,7 @@ export const CallToActionContainer = styled.div<StyleProps>`
     }}
 `;
 
-export const Handle = styled.button`
+export const Handle = styled.button.attrs({ type: "button" })`
     background: transparent;
     border: none;
     cursor: pointer;

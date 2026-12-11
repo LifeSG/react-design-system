@@ -50,7 +50,7 @@ export const TagLabel = styled.span`
     text-align: left;
 `;
 
-export const RemoveButton = styled.button`
+export const RemoveButton = styled.button.attrs({ type: "button" })`
     display: flex;
     flex-shrink: 0;
     align-items: center;

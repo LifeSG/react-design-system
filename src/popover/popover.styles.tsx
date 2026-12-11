@@ -116,7 +116,7 @@ export const HOCWrapper = styled.div`
     width: fit-content;
 `;
 
-export const HOCTrigger = styled.button`
+export const HOCTrigger = styled.button.attrs({ type: "button" })`
     cursor: pointer;
     background: none;
     border: none;
