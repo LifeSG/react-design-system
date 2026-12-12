@@ -17,7 +17,6 @@ export const withThemeFromJSXProvider = <
 
     initializeThemeState(themeNames, initialTheme);
 
-    // eslint-disable-next-line react/display-name
     return (storyFn, context) => {
         const isDark = useDarkMode();
         const selectedTheme = pluckThemeFromContext(context);
