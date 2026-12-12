@@ -1,7 +1,7 @@
 import { FloatingFocusManager, useFloating } from "@floating-ui/react";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { mergeRefs } from "../util";
+import { mergeRefs, useEventListener } from "../util";
 import { Brand } from "./brand";
 import {
     BrandAddonContainer,
@@ -82,12 +82,9 @@ const Component = (
     // =============================================================================
     useEffect(() => {
         handleResize();
-        window.addEventListener("resize", handleResize);
-
-        return () => {
-            window.removeEventListener("resize", handleResize);
-        };
     }, []);
+
+    useEventListener("resize", handleResize);
 
     // Focus management when drawer opens
     useLayoutEffect(() => {
