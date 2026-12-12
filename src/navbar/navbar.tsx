@@ -4,7 +4,6 @@ import type React from "react";
 import {
     forwardRef,
     useContext,
-    useEffect,
     useImperativeHandle,
     useRef,
     useState,
@@ -20,6 +19,7 @@ import {
     useResolvedBreakpointToken,
 } from "../theme";
 import { ThemeContext } from "../theme/theme-provider/context";
+import { useEventListener } from "../util";
 import { Brand } from "./brand";
 import { Drawer } from "./drawer";
 import { NavSeparator } from "./nav-separator";
@@ -102,15 +102,9 @@ const Component = <T,>(
     // =============================================================================
     // EFFECTS
     // =============================================================================
-    useEffect(() => {
+    useEventListener("resize", () => {
         handleResize();
-        window.addEventListener("resize", handleResize);
-
-        return () => {
-            window.removeEventListener("resize", handleResize);
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    });
 
     // =============================================================================
     // HELPER FUNCTIONS
