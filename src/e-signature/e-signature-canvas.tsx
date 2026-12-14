@@ -10,6 +10,7 @@ import {
 } from "react";
 import { ThemeContext } from "styled-components";
 import { Colour } from "../theme";
+import { useEventListener } from "../util";
 import {
     SignatureCanvas,
     SignatureCanvasContainer,
@@ -114,17 +115,14 @@ const Component = (
         }
     }, []);
 
-    // resize
+    useEventListener("resize", handleResize);
+
     useEffect(() => {
-        if (window) {
-            window.addEventListener("resize", handleResize);
-            screen.orientation?.addEventListener("change", handleResize);
-            handleResize();
-            return () => {
-                window.removeEventListener("resize", handleResize);
-                screen.orientation?.removeEventListener("change", handleResize);
-            };
-        }
+        handleResize();
+        screen.orientation?.addEventListener("change", handleResize);
+        return () => {
+            screen.orientation?.removeEventListener("change", handleResize);
+        };
     }, [handleResize]);
 
     // update base image

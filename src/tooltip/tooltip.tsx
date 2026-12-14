@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import debounce from "lodash/debounce";
+import { useEventListener } from "../util";
 import { V2_Text } from "../v2_text/text";
 import { Arrow, Bubble, BubbleWrap } from "./tooltip.styles";
 import { TooltipPosition, TooltipProps } from "./types";
@@ -23,15 +24,13 @@ export const Tooltip = ({
     // =============================================================================
     useEffect(() => {
         recalculatePosition();
-        window.addEventListener("resize", debounce(handleViewportResize, 300));
-
-        return () => {
-            window.removeEventListener(
-                "resize",
-                debounce(handleViewportResize, 300)
-            );
-        };
     }, []);
+
+    const debouncedResizeHandler = useMemo(
+        () => debounce(() => handleViewportResize(), 300),
+        []
+    );
+    useEventListener("resize", debouncedResizeHandler);
 
     // =============================================================================
     // EVENT HANDLERS

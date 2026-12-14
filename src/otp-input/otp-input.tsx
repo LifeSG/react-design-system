@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import { FormErrorMessage } from "src/form/form-label";
 import { VisuallyHidden } from "../shared/accessibility";
-import { StringHelper, useId } from "../util";
+import { StringHelper, useEventListener, useId } from "../util";
 import {
     CTAButton,
     InputContainer,
@@ -67,9 +67,9 @@ const Component = (
     // =============================================================================
     useEffect(() => {
         inputRefs?.current[0]?.focus();
-        document.addEventListener("paste", handlePaste);
-        return () => document.removeEventListener("paste", handlePaste);
     }, []);
+
+    useEventListener("paste", (event) => handlePaste(event), "document");
 
     useEffect(() => {
         if (cooldownDuration !== 0) {

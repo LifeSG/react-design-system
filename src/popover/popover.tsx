@@ -1,8 +1,9 @@
 import debounce from "lodash/debounce";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import { Card } from "src/card";
 import { Modal } from "../modal/modal";
+import { useEventListener } from "../util";
 import { MediaWidths } from "../v2_spec/media-spec";
 import { V2_Text } from "../v2_text/text";
 import {
@@ -53,15 +54,13 @@ export const Popover = ({
     // =============================================================================
     useEffect(() => {
         updateOffsetPosition();
-        window.addEventListener("resize", debounce(handleViewportResize, 300));
-
-        return () => {
-            window.removeEventListener(
-                "resize",
-                debounce(handleViewportResize, 300)
-            );
-        };
     }, []);
+
+    const debouncedResizeHandler = useMemo(
+        () => debounce(() => handleViewportResize(), 300),
+        []
+    );
+    useEventListener("resize", debouncedResizeHandler);
 
     // =============================================================================
     // EVENT HANDLERS

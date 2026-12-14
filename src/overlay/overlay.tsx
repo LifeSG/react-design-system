@@ -5,7 +5,7 @@ import {
 } from "@floating-ui/react";
 import React, { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
-import { useId } from "../util";
+import { useEventListener, useId } from "../util";
 import { Root, Wrapper } from "./overlay.styles";
 import { OverlayProps } from "./types";
 import { useFloatingParent } from "./use-floating-context";
@@ -110,18 +110,12 @@ const OverlayComponent = ({
     }, [show]);
 
     // Track mousedown origin to distinguish clicks from text selection drags
-    useEffect(() => {
-        if (!show) return;
-
-        document.addEventListener("mousedown", handleDocumentMouseDown, true);
-        return () => {
-            document.removeEventListener(
-                "mousedown",
-                handleDocumentMouseDown,
-                true
-            );
-        };
-    }, [show]);
+    useEventListener(
+        "mousedown",
+        (e) => handleDocumentMouseDown(e),
+        show ? "document" : null,
+        true
+    );
 
     // =============================================================================
     // REF FUNCTIONS

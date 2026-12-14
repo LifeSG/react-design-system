@@ -5,6 +5,7 @@ import React, {
     forwardRef,
     useEffect,
     useImperativeHandle,
+    useMemo,
     useRef,
     useState,
 } from "react";
@@ -41,7 +42,10 @@ const Component = (
     const wrapperRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
 
-    const throttledScrollHandler = throttle(handleScroll, 50);
+    const throttledScrollHandler = useMemo(
+        () => throttle(() => handleScroll(), 50),
+        []
+    );
 
     // To scroll left when wrapper resizes
     useResizeDetector({

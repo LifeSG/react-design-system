@@ -1,7 +1,6 @@
 import React, {
     forwardRef,
     useContext,
-    useEffect,
     useImperativeHandle,
     useRef,
     useState,
@@ -11,6 +10,7 @@ import { Layout } from "../layout";
 import { Masthead } from "../masthead/masthead";
 import { Overlay } from "../overlay/overlay";
 import { Breakpoint } from "../theme";
+import { useEventListener } from "../util";
 import { Brand } from "./brand";
 import { Drawer } from "./drawer";
 import { NavbarActionButtons } from "./navbar-action-buttons";
@@ -98,14 +98,9 @@ const Component = <T,>(
     // =============================================================================
     // EFFECTS
     // =============================================================================
-    useEffect(() => {
+    useEventListener("resize", () => {
         handleResize();
-        window.addEventListener("resize", handleResize);
-
-        return () => {
-            window.removeEventListener("resize", handleResize);
-        };
-    }, []);
+    });
 
     // =============================================================================
     // HELPER FUNCTIONS

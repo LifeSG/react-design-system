@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useMediaQuery } from "react-responsive";
+import { useEventListener } from "../util";
 import { MediaWidths } from "../v2_spec/media-spec";
 import { Popover } from "./popover";
 import { HOCTrigger, HOCWrapper } from "./popover.styles";
@@ -28,17 +29,12 @@ export const withPopover =
         // =============================================================================
         // EFFECTS
         // =============================================================================
-        useEffect(() => {
-            // NOTE: Do not add mouse down event if it's mobile
-            if (isMobile) {
-                return;
-            }
-            document.addEventListener("mousedown", handleMouseDownEvent);
-
-            return () => {
-                document.removeEventListener("mousedown", handleMouseDownEvent);
-            };
-        }, [visible]);
+        // NOTE: Do not add mouse down event if it's mobile
+        useEventListener(
+            "mousedown",
+            (event) => handleMouseDownEvent(event),
+            isMobile ? null : "document"
+        );
 
         // =============================================================================
         // EVENT HANDLERS
