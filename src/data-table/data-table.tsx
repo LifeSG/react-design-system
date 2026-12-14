@@ -533,7 +533,6 @@ export const DataTable = ({
                         <Typography.BodyMD weight="semibold">{`${count} ${counter} selected`}</Typography.BodyMD>
                         {count > 0 ? (
                             <TextButton
-                                type="button"
                                 aria-label={`Clear selection of ${count} ${counter}`}
                                 onClick={onClearSelectionClick}
                             >

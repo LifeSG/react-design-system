@@ -86,7 +86,6 @@ export const SidenavDrawerItem = ({
             style={containerAnimationProps}
         >
             <LinkButton
-                type="button"
                 onClick={handleOnClick}
                 $highlight={highlight && expanded}
                 $noChildren={!children}

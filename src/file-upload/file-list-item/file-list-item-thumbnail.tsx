@@ -37,9 +37,7 @@ export const FileListItemThumbnail = ({
                 $isPdf={isPdf}
             />
             {renderReplaceButton && (
-                <ReplaceButton type="button" onClick={handleReplace}>
-                    Replace
-                </ReplaceButton>
+                <ReplaceButton onClick={handleReplace}>Replace</ReplaceButton>
             )}
         </Container>
     );

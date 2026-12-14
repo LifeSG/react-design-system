@@ -172,7 +172,6 @@ export const FileUpload = ({
                 {!readOnly && (
                     <UploadButtonContainer>
                         <UploadButton
-                            type="button"
                             styleType="secondary"
                             disabled={
                                 !!activeId || disabled || reachedMaxFiles()

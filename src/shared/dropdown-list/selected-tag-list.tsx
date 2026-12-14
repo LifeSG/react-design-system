@@ -127,7 +127,6 @@ export const SelectedTagList = ({
                     <TagLabel aria-hidden>{label}</TagLabel>
                     {removable && (
                         <RemoveButton
-                            type="button"
                             aria-label={`Remove ${label}`}
                             onClick={handleRemoveClick(onRemove)}
                         >

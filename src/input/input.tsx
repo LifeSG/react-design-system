@@ -133,7 +133,6 @@ const Component = (
                 {showClear && (
                     <ClearButton
                         onClick={handleClear}
-                        type="button"
                         aria-label="Clear input"
                         $styleType={styleType}
                     >

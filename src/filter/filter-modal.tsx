@@ -83,7 +83,6 @@ export const FilterModal = ({
                     data-testid="filter-show-button"
                     styleType={toggleFilterButtonStyle}
                     onClick={handleShowFilter}
-                    type="button"
                     icon={<FilterIcon />}
                 >
                     <FilterToggleContent>
@@ -118,7 +117,6 @@ export const FilterModal = ({
                                     </FilterTitleGroup>
                                     <FilterClearButton
                                         styleType="link"
-                                        type="button"
                                         onClick={() => onClear?.()}
                                         disabled={clearButtonDisabled}
                                         aria-label={`clear ${labels.title}`}

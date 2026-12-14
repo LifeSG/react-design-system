@@ -228,7 +228,6 @@ const Component = (
                     ref={readOnlyButtonRef}
                     data-testid="masked-input-readonly-button"
                     onClick={!isButtonDisabled ? handleToggleMask : undefined}
-                    type="button"
                     aria-labelledby={concatIds(valueId, ariaLabelledBy)}
                     aria-disabled={isButtonDisabled}
                 >
@@ -256,7 +255,6 @@ const Component = (
                             ref={tryAgainRef}
                             onClick={handleTryAgain}
                             data-testid="try-again-button"
-                            type="button"
                         >
                             <ErrorTextContainer>
                                 <ErrorIcon />

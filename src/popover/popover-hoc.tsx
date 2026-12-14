@@ -89,7 +89,6 @@ export const withPopover =
                     id={`popover-hoc-trigger${
                         options["data-testid"] && `-${options["data-testid"]}`
                     }`}
-                    type="button"
                     onClick={handleTriggerClick}
                     onMouseEnter={handleOnMouseEnter}
                     onMouseLeave={handleOnMouseLeave}

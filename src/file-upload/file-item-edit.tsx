@@ -159,14 +159,12 @@ export const FileItemEdit = ({
             <ActionButtonsSection $thumbnail={shouldShowThumbnail}>
                 <ActionButton
                     data-testid={`${id}-save-button`}
-                    type="button"
                     disabled={shouldDisableSave()}
                     onClick={handleSave}
                 >
                     Save
                 </ActionButton>
                 <ActionButton
-                    type="button"
                     styleType="secondary"
                     data-testid={`${id}-cancel-button`}
                     onClick={onCancel}

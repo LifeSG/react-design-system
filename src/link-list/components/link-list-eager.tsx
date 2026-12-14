@@ -72,7 +72,6 @@ export const EagerLinkList = <T,>({
     // =============================================================================
     const renderToggle = () => (
         <ToggleButton
-            type="button"
             onClick={handleToggleButtonClick}
             data-testid="toggle-button"
             aria-expanded={showMinimised}

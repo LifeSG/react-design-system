@@ -82,7 +82,6 @@ export const NBComponent = ({
             data-testid={formatId("dismiss-button", testId)}
             focusOutline="browser"
             focusHighlight={false}
-            type="button"
             aria-label="close"
         >
             <CrossIcon aria-hidden />
@@ -96,7 +95,6 @@ export const NBComponent = ({
             <ActionButton
                 id={formatId("action-button", id)}
                 data-testid={formatId("action-button", testId)}
-                type="button"
                 {...actionButton}
                 onClick={handleActionButtonOnClick}
             >
@@ -123,7 +121,7 @@ export const NBComponent = ({
     );
 
     const renderAccessibleBannerButton = () => (
-        <AccessibleBannerButton aria-label={"Clickable banner"} type="button" />
+        <AccessibleBannerButton aria-label={"Clickable banner"} />
     );
 
     return (

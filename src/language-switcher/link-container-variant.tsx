@@ -66,7 +66,6 @@ export const LinkContainerVariant = ({
                                 ref={(el) => {
                                     itemRefs.current[index] = el;
                                 }}
-                                type="button"
                                 lang={code}
                                 $active={isActive}
                                 aria-pressed={isActive}

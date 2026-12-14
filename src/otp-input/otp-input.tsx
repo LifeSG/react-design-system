@@ -324,7 +324,6 @@ const Component = (
             {!otpOnly && (
                 <CTAButton
                     styleType={styleType}
-                    type="button"
                     {...otherCtaProps}
                     onClick={handleClick}
                     disabled={disabled || isWithinCooldown()}

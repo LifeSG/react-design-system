@@ -396,7 +396,6 @@ export const FilterItemCheckbox = <T = FilterItemCheckboxOptionProps,>({
         return (
             <SelectAllButton
                 styleType="link"
-                type="button"
                 onClick={handleSelectClearAll}
                 aria-label={
                     selected.length

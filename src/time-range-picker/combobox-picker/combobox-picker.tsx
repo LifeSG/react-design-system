@@ -338,11 +338,7 @@ export const ComboboxPicker = ({
             (startTimeVal?.length > 0 || endTimeVal?.length > 0)
         ) {
             return (
-                <ClearIconContainer
-                    onClick={handleClear}
-                    type="button"
-                    aria-label="Clear"
-                >
+                <ClearIconContainer onClick={handleClear} aria-label="Clear">
                     <ClearIcon aria-hidden />
                 </ClearIconContainer>
             );

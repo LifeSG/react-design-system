@@ -289,7 +289,6 @@ export const Toggle = ({
 
                 {removable && (
                     <RemoveButton
-                        type="button"
                         $disabled={disabled}
                         onClick={handleOnRemove}
                         id={`${generatedId}-remove-button`}

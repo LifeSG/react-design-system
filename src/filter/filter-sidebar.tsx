@@ -42,7 +42,6 @@ export const FilterSidebar = ({
                     </FilterTitleGroup>
                     <FilterClearButton
                         styleType="link"
-                        type="button"
                         onClick={() => onClear?.()}
                         disabled={clearButtonDisabled}
                         aria-label={`clear ${labels.title}`}

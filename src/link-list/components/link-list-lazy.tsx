@@ -79,7 +79,6 @@ export const LazyLinkList = <T,>({
 
         return (
             <ToggleButton
-                type="button"
                 onClick={handleClickViewMore}
                 data-testid="toggle-button"
                 aria-disabled={isLoading}

@@ -182,7 +182,6 @@ export const FilterItem = ({
                             <FilterItemMinimiseButton
                                 data-id="minimise-button"
                                 styleType="link"
-                                type="button"
                                 onClick={handleMinimise}
                             >
                                 <VisuallyHidden>{`view ${

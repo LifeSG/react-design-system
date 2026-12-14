@@ -390,7 +390,6 @@ const Component = (
             <>
                 <DropdownButton
                     aria-label={`${fullMonthLabel}, Select month`}
-                    type="button"
                     $expanded={currentView === "month-options"}
                     $visible={currentView === "default"}
                     id="month-dropdown"
@@ -404,7 +403,6 @@ const Component = (
                 <DropdownButton
                     ref={yearDropdownRef}
                     aria-label={viewToYearLabel[currentView]}
-                    type="button"
                     $expanded={currentView !== "default"}
                     id="year-dropdown"
                     onClick={handleYearDropdownClick}
@@ -511,7 +509,6 @@ const Component = (
                     ref={cancelButtonRef}
                     data-testid="cancel-button"
                     styleType="light"
-                    type="button"
                     onClick={handleCancelButton}
                 >
                     Cancel
@@ -519,7 +516,6 @@ const Component = (
                 <ActionButton
                     data-testid="done-button"
                     ref={doneButtonRef}
-                    type="button"
                     onClick={() => handleDoneButton(disabled)}
                     disabled={disabled}
                 >
