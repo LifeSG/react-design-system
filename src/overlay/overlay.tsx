@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 
 import { useApplyStyle, useInheritedThemeScope } from "../theme";
-import { useId } from "../util";
+import { useEventListener, useId } from "../util";
 import * as styles from "./overlay.styles";
 import type { OverlayProps } from "./types";
 import { useFloatingParent } from "./use-floating-context";
@@ -119,19 +119,12 @@ const OverlayComponent = ({
     }, [show]);
 
     // Track mousedown origin to distinguish clicks from text selection drags
-    useEffect(() => {
-        if (!show) return;
-
-        document.addEventListener("mousedown", handleDocumentMouseDown, true);
-        return () => {
-            document.removeEventListener(
-                "mousedown",
-                handleDocumentMouseDown,
-                true
-            );
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [show]);
+    useEventListener(
+        "mousedown",
+        (e) => handleDocumentMouseDown(e),
+        show ? "document" : null,
+        true
+    );
 
     // =============================================================================
     // REF FUNCTIONS

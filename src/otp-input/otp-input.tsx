@@ -13,7 +13,7 @@ import { FormErrorMessage } from "../form/form-label";
 import { Input } from "../input";
 import { VisuallyHidden } from "../shared/accessibility";
 import { Typography } from "../typography";
-import { StringHelper, useId } from "../util";
+import { StringHelper, useEventListener, useId } from "../util";
 import * as styles from "./otp-input.styles";
 import type { OtpInputProps, OtpInputRef } from "./types";
 import { stripOtpFromAutofill, validateUserInput } from "./utils";
@@ -67,10 +67,9 @@ const Component = (
     // =============================================================================
     useEffect(() => {
         inputRefs?.current[0]?.focus();
-        document.addEventListener("paste", handlePaste);
-        return () => document.removeEventListener("paste", handlePaste);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useEventListener("paste", (event) => handlePaste(event), "document");
 
     useEffect(() => {
         if (cooldownDuration !== 0) {

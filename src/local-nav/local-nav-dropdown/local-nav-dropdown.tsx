@@ -5,7 +5,7 @@ import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 
 import { useApplyStyle } from "../../theme";
 import { Typography } from "../../typography";
-import { useId } from "../../util";
+import { useEventListener, useId } from "../../util";
 import type { LocalNavDropdownItemComponentProps } from "../internal-types";
 import type { LocalNavDropdownProps, LocalNavItemProps } from "../types";
 import * as styles from "./local-nav-dropdown.styles";
@@ -91,12 +91,11 @@ const Component = (
 
     useEffect(() => {
         setViewportHeight(window.innerHeight);
-        const handleResize = () => {
-            setViewportHeight(window.innerHeight);
-        };
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
     }, []);
+
+    useEventListener("resize", () => {
+        setViewportHeight(window.innerHeight);
+    });
 
     useEffect(() => {
         const callback = (entries: IntersectionObserverEntry[]) => {
@@ -116,27 +115,23 @@ const Component = (
         return () => observer.disconnect();
     }, [stickyOffset]);
 
+    const adjustPadding = () => {
+        const dropdown = navWrapperRef?.current;
+        if (dropdown) {
+            const dropdownRect = dropdown.getBoundingClientRect();
+            const spaceToRight = document.body.clientWidth - dropdownRect.right;
+            const spaceToLeft = dropdownRect.left;
+            // Calculate the padding needed to balance the dropdown in the viewport
+            const sidePadding = Math.max(spaceToRight, spaceToLeft);
+            setDynamicMargin(sidePadding);
+        }
+    };
+
     useEffect(() => {
-        const adjustPadding = () => {
-            const dropdown = navWrapperRef?.current;
-            if (dropdown) {
-                const dropdownRect = dropdown.getBoundingClientRect();
-                const spaceToRight =
-                    document.body.clientWidth - dropdownRect.right;
-                const spaceToLeft = dropdownRect.left;
-                // Calculate the padding needed to balance the dropdown in the viewport
-                const sidePadding = Math.max(spaceToRight, spaceToLeft);
-                setDynamicMargin(sidePadding);
-            }
-        };
         adjustPadding();
-
-        window.addEventListener("resize", adjustPadding);
-
-        return () => {
-            window.removeEventListener("resize", adjustPadding);
-        };
     }, []);
+
+    useEventListener("resize", adjustPadding);
 
     useEffect(() => {
         if (isDropdownExpanded) {
