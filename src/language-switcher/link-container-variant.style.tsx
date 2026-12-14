@@ -35,7 +35,9 @@ export const LinkListItem = styled.li`
     align-items: center;
 `;
 
-export const LinkItem = styled.button<LinkItemStyleProps>`
+export const LinkItem = styled.button.attrs({
+    type: "button",
+})<LinkItemStyleProps>`
     display: flex;
     padding: 0.25rem 0.5rem;
     justify-content: center;

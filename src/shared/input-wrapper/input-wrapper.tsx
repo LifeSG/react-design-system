@@ -162,7 +162,9 @@ export const BasicInput = styled.input<InputStyleProps>`
 /**
  * standalone native button with stripped-down styles
  */
-export const BasicButton = styled.button<InputStyleProps>`
+export const BasicButton = styled.button.attrs(({ type }) => ({
+    type: type ?? "button",
+}))<InputStyleProps>`
     background: transparent;
     border: none;
     outline: none;

@@ -87,7 +87,6 @@ export const ESignature = (props: EsignatureProps) => {
         if (!dataURL) {
             return (
                 <AddSignatureButton
-                    type="button"
                     styleType="secondary"
                     aria-label="Add signature"
                     id={id}
@@ -155,7 +154,6 @@ export const ESignature = (props: EsignatureProps) => {
                                         ? ButtonWithIcon.Small
                                         : ButtonWithIcon.Default
                                 }
-                                type="button"
                                 styleType={
                                     isMobile && !isMobileLandscape
                                         ? "light"
@@ -172,7 +170,6 @@ export const ESignature = (props: EsignatureProps) => {
                                         ? Button.Small
                                         : Button.Default
                                 }
-                                type="button"
                                 onClick={handleClickSave}
                             >
                                 Save

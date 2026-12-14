@@ -170,7 +170,6 @@ export const UneditableSectionItem = ({
                 onClick={handleClickableClick}
                 aria-busy={maskLoadingState === "loading"}
                 aria-live="polite"
-                type="button"
                 aria-label={StringHelper.getMaskedDescription(
                     value,
                     displayMaskState,

@@ -314,6 +314,28 @@ describe("TimeTable", () => {
             expect(cell).toHaveFocus();
         }
     });
+
+    it("should not submit a parent form when the refresh button is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <TimeTable
+                    {...timeTableMockProps}
+                    totalRecords={0}
+                    onRefresh={jest.fn()}
+                />
+            </form>
+        );
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Refresh timetable records" })
+        );
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 // =============================================================================

@@ -87,6 +87,7 @@ export default defineConfig([
             },
         },
         rules: {
+            "react/button-has-type": "error",
             "react/no-unknown-property": [
                 "error",
                 {
@@ -164,6 +165,10 @@ export default defineConfig([
             globals: {
                 ...globals.jest,
             },
+        },
+        rules: {
+            // test fixtures are never rendered inside a consumer's form
+            "react/button-has-type": "off",
         },
     },
     {

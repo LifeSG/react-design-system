@@ -126,7 +126,6 @@ function SmartAppBannerComponent(
                         </TextContainer>
                         <ButtonContainer>
                             <StyledButton
-                                type="button"
                                 onClick={handleClick}
                                 aria-label={ariaLabels.cta}
                             >

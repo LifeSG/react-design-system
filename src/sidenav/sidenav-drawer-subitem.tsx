@@ -36,9 +36,7 @@ export const SidenavDrawerSubitem = ({
     // =========================================================================
     return (
         <Container {...otherProps}>
-            <LinkButton type="button" onClick={handleOnClick}>
-                {title}
-            </LinkButton>
+            <LinkButton onClick={handleOnClick}>{title}</LinkButton>
         </Container>
     );
 };

@@ -217,7 +217,6 @@ const Component = ({
         return (
             <VisuallyHidden>
                 <CardButton
-                    type="button"
                     data-testid={`${id}-card-button`}
                     aria-label={clickLabel ?? name}
                     disabled={!ready}
@@ -232,7 +231,6 @@ const Component = ({
             <ActionContainer>
                 <IconButton
                     data-testid={`${id}-download-button`}
-                    type="button"
                     styleType="light"
                     sizeType="small"
                     aria-label={`download ${name}`}

@@ -96,6 +96,22 @@ describe("ESignature", () => {
         expect(getSignatureModal()).not.toBeVisible();
         expect(getAddSignatureButton()).toBeInTheDocument();
     });
+
+    it("should not submit a parent form when the edit signature button is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <ESignature value={PNG_BASE64} />
+            </form>
+        );
+
+        fireEvent.click(getEditSignatureButton());
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 // =============================================================================

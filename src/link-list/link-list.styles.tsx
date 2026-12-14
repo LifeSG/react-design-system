@@ -98,7 +98,9 @@ export const ViewLessIcon = styled(MinusIcon)`
     ${iconStyle}
 `;
 
-export const ToggleButton = styled.button<ToggleButtonStyleProps>`
+export const ToggleButton = styled.button.attrs({
+    type: "button",
+})<ToggleButtonStyleProps>`
     display: flex;
     justify-content: center;
     align-items: center;

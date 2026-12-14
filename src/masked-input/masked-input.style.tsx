@@ -118,7 +118,7 @@ export const ClickableErrorWrapper = styled(BasicButton)`
 // READONLY MASKED DISPLAY
 // -----------------------------------------------------------------------------
 
-export const ReadOnlyClickable = styled.button`
+export const ReadOnlyClickable = styled.button.attrs({ type: "button" })`
     ${Font["body-baseline-regular"]}
     color: ${Colour["text"]};
     border: none;

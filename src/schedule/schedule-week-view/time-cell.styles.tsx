@@ -49,7 +49,9 @@ export const SlotColumnOverlay = styled.div<SlotColumnOverlayStyleProps>`
     z-index: 1;
 `;
 
-export const HiddenColumns = styled.button<HiddenColumnsStyleProps>`
+export const HiddenColumns = styled.button.attrs({
+    type: "button",
+})<HiddenColumnsStyleProps>`
     background-color: unset;
     border: none;
     display: flex;

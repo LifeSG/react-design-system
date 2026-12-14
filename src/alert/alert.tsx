@@ -94,7 +94,6 @@ export const Alert = ({
         <ShowMoreButton
             $sizeType={sizeType}
             $type={type}
-            type="button"
             aria-expanded={showHiddenContent}
             aria-controls={contentId}
             onClick={() => setShowHiddenContent(!showHiddenContent)}

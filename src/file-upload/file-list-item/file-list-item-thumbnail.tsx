@@ -37,9 +37,7 @@ export const FileListItemThumbnail = ({
                 $isPdf={isPdf}
             />
             {renderReplaceButton && (
-                <ReplaceButton type="button" onClick={handleReplace}>
-                    Replace
-                </ReplaceButton>
+                <ReplaceButton onClick={handleReplace}>Replace</ReplaceButton>
             )}
         </Container>
     );
@@ -74,7 +72,7 @@ export const Thumbnail = styled(ImageWithFallback)<{ $isPdf?: boolean }>`
     }
 `;
 
-export const ReplaceButton = styled.button`
+export const ReplaceButton = styled.button.attrs({ type: "button" })`
     width: 100%;
     height: 1.625rem;
     margin-top: ${Spacing["spacing-8"]};

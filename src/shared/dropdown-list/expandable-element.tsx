@@ -67,7 +67,6 @@ export const Component = (
         >
             <ComboboxButton
                 ref={ref}
-                type="button"
                 role="combobox"
                 $overlay={!!content}
                 aria-label={ariaLabel}

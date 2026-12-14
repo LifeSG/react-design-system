@@ -308,7 +308,6 @@ export const InputRangeSelect = <T, V>({
 
     const renderSelectorContent = (rangeType: RangeType) => (
         <RangeSelectorButton
-            type="button"
             role="combobox"
             aria-labelledby={getButtonLabelledBy(rangeType)}
             aria-describedby={ariaDescribedBy}
@@ -357,7 +356,6 @@ export const InputRangeSelect = <T, V>({
                     !disabled && (
                         <ClearIconContainer
                             onClick={handleClear}
-                            type="button"
                             aria-label="Clear"
                         >
                             <ClearIcon aria-hidden />

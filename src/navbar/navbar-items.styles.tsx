@@ -100,7 +100,7 @@ export const Link = styled.a<{ $selected: boolean; $weight: TypographyWeight }>`
     ${linkCss}
 `;
 
-export const LinkButton = styled.button<{
+export const LinkButton = styled.button.attrs({ type: "button" })<{
     $selected: boolean;
     $weight: TypographyWeight;
 }>`

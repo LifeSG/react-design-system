@@ -440,7 +440,6 @@ export const NestedDropdownList = <T,>({
                 <SelectAllContainer>
                     <SelectAllButton
                         onClick={handleOnSelectAll}
-                        type="button"
                         $variant={variant}
                     >
                         {selectedKeyPaths.size === 0
@@ -492,11 +491,7 @@ export const NestedDropdownList = <T,>({
                 <ResultStateContainer data-testid="list-fail">
                     <LabelIcon data-testid="load-error-icon" />
                     Failed to load.&nbsp;
-                    <TryAgainButton
-                        onClick={handleTryAgain}
-                        type="button"
-                        $variant={variant}
-                    >
+                    <TryAgainButton onClick={handleTryAgain} $variant={variant}>
                         Try again.
                     </TryAgainButton>
                 </ResultStateContainer>

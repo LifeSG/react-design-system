@@ -276,7 +276,6 @@ export const NavbarItems = <T,>({
                     }}
                 >
                     <LinkButton
-                        type="button"
                         tabIndex={0}
                         data-testid={testId}
                         $weight={textWeight}

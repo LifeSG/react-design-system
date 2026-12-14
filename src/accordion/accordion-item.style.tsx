@@ -43,7 +43,9 @@ export const Container = styled.div<ContainerStyleProps>`
         `}
 `;
 
-export const ExpandCollapseButton = styled.button<ExpandCollapseButtonProps>`
+export const ExpandCollapseButton = styled.button.attrs({
+    type: "button",
+})<ExpandCollapseButtonProps>`
     background: transparent;
     border: none;
     border-radius: ${Radius["sm"]};

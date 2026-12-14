@@ -115,7 +115,6 @@ export const BoxContainer = ({
             collapsible && (
                 <Handle
                     onClick={onHandleClick}
-                    type="button"
                     aria-labelledby={headerId}
                     aria-controls={contentId}
                     aria-disabled={!collapsible} // remains focusable

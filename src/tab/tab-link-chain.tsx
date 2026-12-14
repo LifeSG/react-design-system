@@ -146,7 +146,6 @@ export const TabLinkChain = ({
                                     <BoldLabel
                                         role="tab"
                                         id={`${instanceId}-tab-${index}`}
-                                        type="button"
                                         aria-selected={isActive}
                                         tabIndex={isActive ? 0 : -1}
                                         onKeyDown={(e) =>

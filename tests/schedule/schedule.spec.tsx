@@ -546,6 +546,25 @@ describe("Schedule", () => {
             expect(screen.getByText("Another Service")).toBeVisible();
         });
     });
+
+    it("should not submit a parent form when the Today button is clicked", () => {
+        const onSubmit = jest.fn((event: React.FormEvent) =>
+            event.preventDefault()
+        );
+
+        render(
+            <form onSubmit={onSubmit}>
+                <Schedule
+                    {...scheduleMockProps}
+                    serviceData={buildMockRowData(1)}
+                />
+            </form>
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: "Today" }));
+
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
 });
 
 // =============================================================================

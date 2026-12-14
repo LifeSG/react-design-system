@@ -194,7 +194,6 @@ export const SidenavItem = ({
     return (
         <Container>
             <DefaultButton
-                type="button"
                 ref={setAnchorRef}
                 aria-current={isSelected ? "page" : undefined}
                 {...ariaControlProps}

@@ -17,7 +17,7 @@ export const StyledInputWrapper = styled(InputWrapper)`
     height: 3rem;
 `;
 
-export const RangeSelectorButton = styled.button`
+export const RangeSelectorButton = styled.button.attrs({ type: "button" })`
     appearance: none;
     border: 0;
     background: transparent;

@@ -66,7 +66,6 @@ export const FeedbackRating = (props: FeedbackRatingProps): JSX.Element => {
                     disabled={isSubmitDisabled}
                     focusableWhenDisabled
                     onClick={onSubmit}
-                    type="button"
                 >
                     {resolvedButtonLabel}
                 </SubmitButton>

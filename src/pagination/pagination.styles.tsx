@@ -96,7 +96,7 @@ export const NavigationButton = styled(ClickableIcon)<ButtonProps>`
     }
 `;
 
-export const PageItem = styled.button<StyleProps>`
+export const PageItem = styled.button.attrs({ type: "button" })<StyleProps>`
     outline: none;
     margin: ${Spacing["spacing-4"]};
     box-shadow: none;

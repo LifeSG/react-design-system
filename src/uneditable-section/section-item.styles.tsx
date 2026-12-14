@@ -54,7 +54,7 @@ export const IconContainer = styled.div`
     }
 `;
 
-export const Clickable = styled.button`
+export const Clickable = styled.button.attrs({ type: "button" })`
     ${Font["body-baseline-regular"]}
     color: ${Colour["text"]};
     border: none;

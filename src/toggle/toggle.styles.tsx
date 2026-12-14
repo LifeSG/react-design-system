@@ -348,7 +348,7 @@ export const IndicatorLabelContainer = styled.div<IndicatorLabelContainerStylePr
         props.$addPadding ? "0.6875rem 0rem 0.6875rem 1rem" : "0.6875rem 1rem"};
 `;
 
-export const RemoveButton = styled.button<StyleProps>`
+export const RemoveButton = styled.button.attrs({ type: "button" })<StyleProps>`
     color: ${(props) =>
         props.$disabled ? Colour["text-disabled"] : Colour["text-error"]};
     white-space: nowrap;
@@ -361,7 +361,9 @@ export const RemoveButton = styled.button<StyleProps>`
     cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
 `;
 
-export const ExpandButton = styled.button<ExpandButtonStyleProps>`
+export const ExpandButton = styled.button.attrs({
+    type: "button",
+})<ExpandButtonStyleProps>`
     color: ${(props) =>
         props.disabled ? Colour["text-disabled"] : Colour["text-primary"]};
     ${Font["body-baseline-semibold"]}

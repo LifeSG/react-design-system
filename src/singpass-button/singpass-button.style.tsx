@@ -10,7 +10,9 @@ export interface MainStyleProps {
     $buttonSizeStyle?: MainButtonSize | undefined;
 }
 
-export const Main = styled.button<MainStyleProps>`
+export const Main = styled.button.attrs(({ type }) => ({
+    type: type ?? "button",
+}))<MainStyleProps>`
     padding: ${Spacing["spacing-8"]} ${Spacing["spacing-16"]};
     transition: all ${Motion["duration-250"]} ${Motion["ease-default"]};
     border-radius: ${ThemeButton["button-radius"]};

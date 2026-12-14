@@ -397,7 +397,6 @@ export const TimepickerDropdown = ({
                 </InputSection>
                 <ControlSection>
                     <ControlButton
-                        type="button"
                         styleType="secondary"
                         onClick={onCancel}
                         data-testid={getTestId("cancel-button")}
@@ -405,7 +404,6 @@ export const TimepickerDropdown = ({
                         Cancel
                     </ControlButton>
                     <ControlButton
-                        type="button"
                         onClick={handleConfirm}
                         disabled={hourValue === "" || minuteValue === ""}
                         data-testid={getTestId("confirm-button")}

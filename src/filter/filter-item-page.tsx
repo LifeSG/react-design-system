@@ -25,9 +25,7 @@ export const FilterItemPage = ({
             </FilterHeaderButton>
             <FilterBody>{children}</FilterBody>
             <FilterFooter>
-                <FilterDoneButton onClick={onDone} type="button">
-                    Done
-                </FilterDoneButton>
+                <FilterDoneButton onClick={onDone}>Done</FilterDoneButton>
             </FilterFooter>
         </FilterItemPageContainer>
     );

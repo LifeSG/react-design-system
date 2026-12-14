@@ -108,7 +108,9 @@ export const HeaderInputDropdown = styled.div`
     display: flex;
 `;
 
-export const DropdownButton = styled.button<DropdownButtonStyleProps>`
+export const DropdownButton = styled.button.attrs({
+    type: "button",
+})<DropdownButtonStyleProps>`
     border: none;
     display: flex;
     align-items: center;
