@@ -331,16 +331,24 @@ export const ItemDescription: StoryObj<Component> = {
 };
 
 // The following code is meant for simulation purposes and is not intended for production
+interface SaveFilePickerWindow extends Window {
+    showSaveFilePicker: (options: {
+        suggestedName?: string;
+        types?: { description?: string; accept: Record<string, string[]> }[];
+    }) => Promise<FileSystemFileHandle>;
+}
+
+const hasSaveFilePicker = (target: Window): target is SaveFilePickerWindow =>
+    "showSaveFilePicker" in target;
 
 const handleDemoDownload = async (file: FileItemDownloadProps) => {
     const response = await fetch(file.filePath);
     const blob = await response.blob();
-    if ("showSaveFilePicker" in window) {
+    if (hasSaveFilePicker(window)) {
         const fileExtension = file.name.split(".").pop() || "";
         try {
             // Open the file picker
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const fileHandle = await (window as any).showSaveFilePicker({
+            const fileHandle = await window.showSaveFilePicker({
                 suggestedName: file.name,
                 types: [
                     {

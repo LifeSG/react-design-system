@@ -1,4 +1,4 @@
-import type { FlattenedFilterOption } from "./internal-types";
+import type { FlattenedFilterOption, NestableOption } from "./internal-types";
 import type { FilterItemCheckboxOptionProps } from "./types";
 
 // =============================================================================
@@ -17,30 +17,18 @@ export const buildKeyPath = (keyPath: string[]): string => {
  */
 export const flattenNestedOptions = <T = FilterItemCheckboxOptionProps>(
     nestedOptions: T[],
-    parentKeyPath: string[] = [],
-    valueExtractor?: (item: T) => string,
-    labelExtractor?: (item: T) => string
+    getValue: (item: T) => string,
+    parentKeyPath: string[] = []
 ): FlattenedFilterOption<T>[] => {
     const flattened: FlattenedFilterOption<T>[] = [];
 
     nestedOptions.forEach((option, index) => {
-        const value: string = valueExtractor
-            ? valueExtractor(option)
-            : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (option as any).value;
-        const label: string = labelExtractor
-            ? labelExtractor(option)
-            : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (option as any).label;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const options: any[] = (option as any).options;
-        const keyPath = [...parentKeyPath, value];
+        const keyPath = [...parentKeyPath, getValue(option)];
+        const options = (option as NestableOption<T>).options;
         const hasChildren = !!(options && options.length > 0);
 
         flattened.push({
             originalItem: option,
-            value,
-            label,
             keyPath,
             level: parentKeyPath.length,
             hasChildren,
@@ -50,15 +38,8 @@ export const flattenNestedOptions = <T = FilterItemCheckboxOptionProps>(
         });
 
         // Recursively flatten children
-        if (hasChildren) {
-            flattened.push(
-                ...flattenNestedOptions(
-                    options,
-                    keyPath,
-                    valueExtractor,
-                    labelExtractor
-                )
-            );
+        if (options && hasChildren) {
+            flattened.push(...flattenNestedOptions(options, getValue, keyPath));
         }
     });
 
@@ -128,15 +109,11 @@ export const getAllDescendantChildren = <T = FilterItemCheckboxOptionProps>(
  * Checks if an option has nested options
  */
 export const hasNestedOptions = <T = FilterItemCheckboxOptionProps>(
-    options: T[],
-    optionsExtractor?: (item: T) => T[]
+    options: T[]
 ): boolean => {
     return options.some((option: T) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const nestedOptions: any[] = optionsExtractor
-            ? optionsExtractor(option)
-            : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (option as any).options;
+        // nested children are always read from `options`, even for custom option shapes
+        const nestedOptions = (option as NestableOption<T>).options;
         return nestedOptions && nestedOptions.length > 0;
     });
 };

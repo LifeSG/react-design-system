@@ -1,22 +1,31 @@
-const createSubItems = (length: number, depth: number, prefix = "") =>
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    Array.from({ length }, (_, index): any => {
-        const currentIndex = index + 1;
-        const label = prefix ? `${prefix}.${currentIndex}` : `${currentIndex}`;
-        const value = { id: label, name: label };
-        const key = label;
+import type { L1OptionProps } from "src/input-nested-select";
 
-        return depth > 1
-            ? {
-                  label,
-                  value,
-                  key,
-                  subItems: createSubItems(length, depth - 1, label),
-              }
-            : { label, value, key };
-    });
+type BigOptionValue = { id: string; name: string };
 
-export const bigOptions = createSubItems(46, 3);
+const createLabels = (length: number, prefix = "") =>
+    Array.from({ length }, (_, index) =>
+        prefix ? `${prefix}.${index + 1}` : `${index + 1}`
+    );
+
+const createOption = (label: string) => ({
+    label,
+    value: { id: label, name: label },
+    key: label,
+});
+
+const BIG_OPTIONS_LENGTH = 46;
+
+export const bigOptions: L1OptionProps<
+    BigOptionValue,
+    BigOptionValue,
+    BigOptionValue
+>[] = createLabels(BIG_OPTIONS_LENGTH).map((l1Label) => ({
+    ...createOption(l1Label),
+    subItems: createLabels(BIG_OPTIONS_LENGTH, l1Label).map((l2Label) => ({
+        ...createOption(l2Label),
+        subItems: createLabels(BIG_OPTIONS_LENGTH, l2Label).map(createOption),
+    })),
+}));
 
 export const options = [
     {

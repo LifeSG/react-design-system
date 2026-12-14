@@ -25,6 +25,7 @@ import {
 } from "./filter-item-checkbox-helpers";
 import type { FlattenedFilterOption } from "./internal-types";
 import type {
+    FilterItemCheckboxExtractorProps,
     FilterItemCheckboxOptionProps,
     FilterItemCheckboxProps,
 } from "./types";
@@ -39,7 +40,7 @@ export const FilterItemCheckbox = <T = FilterItemCheckboxOptionProps,>({
     valueExtractor,
     useToggleContentWidth,
     ...filterItemProps
-}: FilterItemCheckboxProps<T>) => {
+}: FilterItemCheckboxProps<T> & FilterItemCheckboxExtractorProps<T>) => {
     // =============================================================================
     // CONST, STATE, REF
     // =============================================================================
@@ -52,27 +53,29 @@ export const FilterItemCheckbox = <T = FilterItemCheckboxOptionProps,>({
     const lastVisibleElement = useRef<HTMLElement | null>(null);
 
     // Check if options have nested structure
-    const isNested = useMemo(
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        () => hasNestedOptions(options, (item) => (item as any).options),
-        [options]
-    );
+    const isNested = useMemo(() => hasNestedOptions(options), [options]);
 
     const isMobileToggleMode =
         mode === "mobile" && !showAsCheckboxInMobile && !isNested;
 
+    const getValue = useCallback(
+        (item: T): string =>
+            valueExtractor
+                ? valueExtractor(item)
+                : // without extractors, the props type guarantees `T` is the default option shape
+                  (item as FilterItemCheckboxOptionProps).value,
+        [valueExtractor]
+    );
+
+    const getLabel = (item: T): React.ReactNode =>
+        labelExtractor
+            ? labelExtractor(item)
+            : (item as FilterItemCheckboxOptionProps).label;
+
     // Flatten nested options
     const flattenedOptions = useMemo(
-        () =>
-            flattenNestedOptions(
-                options,
-                [],
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                valueExtractor || ((item) => (item as any).value),
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                labelExtractor || ((item) => (item as any).label)
-            ),
-        [options, valueExtractor, labelExtractor]
+        () => flattenNestedOptions(options, getValue),
+        [options, getValue]
     );
 
     const optionCount = flattenedOptions.length;
@@ -218,20 +221,6 @@ export const FilterItemCheckbox = <T = FilterItemCheckboxOptionProps,>({
                 selectedChildren.length > 0 &&
                 selectedChildren.length < allChildren.length,
         };
-    };
-
-    const getLabel = (item: T): React.ReactNode => {
-        return labelExtractor
-            ? labelExtractor(item)
-            : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (item as any).label ?? item?.toString();
-    };
-
-    const getValue = (item: T): string => {
-        return valueExtractor
-            ? valueExtractor(item)
-            : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (item as any).value ?? item?.toString();
     };
 
     const setVisibleItemsWhenMinimised = () => {
@@ -418,7 +407,7 @@ export const FilterItemCheckbox = <T = FilterItemCheckboxOptionProps,>({
             (!!minimisedHeight && index <= lastVisibleElementIndex);
         return (
             <Toggle
-                key={optionValue}
+                key={buildKeyPath(option.keyPath)}
                 type="checkbox"
                 checked={checked}
                 className={clsx(
