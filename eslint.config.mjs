@@ -63,7 +63,7 @@ const sharedTsRules = {
     "@typescript-eslint/member-ordering": "off",
     "@typescript-eslint/no-namespace": "off",
     "@typescript-eslint/no-var-requires": "off",
-    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/no-explicit-any": "error",
     "@typescript-eslint/no-empty-object-type": [
         "error",
         {

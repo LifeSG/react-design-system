@@ -225,4 +225,31 @@ describe("StringHelper", () => {
             expect(StringHelper.formatOrdinal(input)).toEqual(output);
         });
     });
+
+    describe("getTextWidth", () => {
+        afterEach(() => {
+            jest.restoreAllMocks();
+        });
+
+        it("should reuse the same canvas across calls", () => {
+            StringHelper.getTextWidth("warm up", "16px sans-serif");
+            const createElementSpy = jest.spyOn(document, "createElement");
+
+            StringHelper.getTextWidth("first", "16px sans-serif");
+            StringHelper.getTextWidth("second", "16px sans-serif");
+
+            expect(createElementSpy).not.toHaveBeenCalledWith("canvas");
+        });
+
+        it("should return 0 when a 2d context is unavailable", () => {
+            jest.spyOn(
+                HTMLCanvasElement.prototype,
+                "getContext"
+            ).mockReturnValue(null);
+
+            expect(StringHelper.getTextWidth("text", "16px sans-serif")).toBe(
+                0
+            );
+        });
+    });
 });

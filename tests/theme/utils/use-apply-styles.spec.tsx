@@ -104,8 +104,11 @@ describe("useApplyStyle Hooks", () => {
 
     it("does not crash when ref is null", () => {
         const BrokenComponent = () => {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            useApplyStyle(null as any, { background: "red" });
+            useApplyStyle(
+                // @ts-expect-error -- testing runtime guard for a null ref
+                null,
+                { background: "red" }
+            );
             return null;
         };
 

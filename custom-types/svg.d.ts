@@ -1,5 +1,4 @@
 declare module "*.svg" {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const value: any;
+    const value: string;
     export default value;
 }

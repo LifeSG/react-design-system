@@ -103,8 +103,11 @@ describe("TimeSlotBarHelper", () => {
 
         it("should return original time for invalid type", () => {
             expect(
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                TimeSlotBarHelper.adjustTimeForMarker("09:15", "invalid" as any)
+                TimeSlotBarHelper.adjustTimeForMarker(
+                    "09:15",
+                    // @ts-expect-error -- testing runtime fallback for an unsupported marker type
+                    "invalid"
+                )
             ).toBe("09:15");
         });
     });

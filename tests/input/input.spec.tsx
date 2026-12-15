@@ -38,6 +38,12 @@ describe("Input", () => {
             expect(screen.queryByTestId("input")).toHaveValue("12 34 56");
         });
 
+        it("should format a numeric value", () => {
+            render(<Input type="tel" spacing={4} value={91234567} />);
+
+            expect(screen.queryByTestId("input")).toHaveValue("9123 4567");
+        });
+
         describe("change handling", () => {
             it("should format value and preserve caret position", async () => {
                 render(<Input type="tel" spacing={2} onChange={jest.fn()} />);

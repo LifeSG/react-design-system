@@ -4,11 +4,13 @@ import type { FilterItemProps } from "../types";
  * Default shape for a checkbox option in `Filter.Checkbox`.
  *
  * Nest `options` to create hierarchical groups with parent-level
- * select/deselect all behavior.
+ * select/deselect all behavior. For any other option shape, including
+ * non-string values, provide `valueExtractor` and `labelExtractor`.
  */
 export interface FilterItemCheckboxOptionProps {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    value: any;
+    /** Unique key used to match selected options. */
+    value: string;
+    /** Display label for the option. */
     label: string;
     /** Nested child options. Providing children makes this item a parent node. */
     options?: FilterItemCheckboxOptionProps[] | undefined;
@@ -17,8 +19,8 @@ export interface FilterItemCheckboxOptionProps {
 /**
  * Props for the `Filter.Checkbox` sub-component.
  *
- * Supply a generic type `T` to use a custom option shape together with
- * `labelExtractor` and `valueExtractor`.
+ * `T` is the option shape. It defaults to `FilterItemCheckboxOptionProps`;
+ * any other shape requires `labelExtractor` and `valueExtractor`.
  */
 export interface FilterItemCheckboxProps<T = FilterItemCheckboxOptionProps>
     extends Omit<FilterItemProps, "children"> {
@@ -38,11 +40,15 @@ export interface FilterItemCheckboxProps<T = FilterItemCheckboxOptionProps>
     /**
      * Derives the display label from an option item.
      * Falls back to `item.label` when not provided.
+     *
+     * @remarks Required when `T` is not `FilterItemCheckboxOptionProps`.
      */
     labelExtractor?: ((item: T) => React.ReactNode) | undefined;
     /**
      * Derives the unique value key from an option item.
      * Falls back to `item.value` when not provided.
+     *
+     * @remarks Required when `T` is not `FilterItemCheckboxOptionProps`.
      */
     valueExtractor?: ((item: T) => string) | undefined;
     /**

@@ -44,6 +44,13 @@ interface TimeSlotWeekDaysProps
     onSlotClick?: ((date: string, timeSlot: TimeSlot) => void) | undefined;
 }
 
+/** Placeholder for a grid position that has no slot yet */
+type EmptyGridCell = Record<string, never>;
+type GridCell = TimeSlotCell | EmptyGridCell;
+
+const isFilledCell = (cell: GridCell | undefined): cell is TimeSlotCell =>
+    !isEmpty(cell);
+
 export const TimeSlotBarWeekDays = ({
     calendarDate,
     disabledDates,
@@ -328,8 +335,8 @@ export const TimeSlotBarWeekDays = ({
         ]);
     }
 
-    function initializeAndFillSlots(slots: TimeSlot[]): TimeSlotCell[] {
-        const cellsArray = Array(numberOfCells).fill({});
+    function initializeAndFillSlots(slots: TimeSlot[]): GridCell[] {
+        const cellsArray = new Array<GridCell>(numberOfCells).fill({});
 
         slots.forEach((slot) => {
             const startIndex = Math.max(
@@ -368,7 +375,9 @@ export const TimeSlotBarWeekDays = ({
 
                         let halfFill: "default" | "top" | "bottom";
 
-                        if (!isEmpty(cellsArray[Math.floor(startIndex + i)])) {
+                        if (
+                            isFilledCell(cellsArray[Math.floor(startIndex + i)])
+                        ) {
                             // Previous cell extends into current cell, fill entire cell
                             halfFill = "default";
                         } else if (i === 0 && startIndex % 1 !== 0) {
@@ -396,19 +405,15 @@ export const TimeSlotBarWeekDays = ({
         return cellsArray;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    function populateEmptyCells(cellsArray: any[]): TimeSlotCell[] {
+    function populateEmptyCells(cellsArray: GridCell[]): TimeSlotCell[] {
         let i = 0;
         switch (variant) {
             case "fixed":
                 // Truncate consecutive empty cells into 1 [{},{},{...},{},{}] -> [{},{...},{}]
-                cellsArray = cellsArray.reduce(
+                cellsArray = cellsArray.reduce<GridCell[]>(
                     (result, obj) => {
-                        const lastObj =
-                            result.length > 0
-                                ? result[result.length - 1]
-                                : result[0];
-                        if (isEmpty(obj) && isEmpty(lastObj)) {
+                        const lastObj = result.at(-1);
+                        if (!isFilledCell(obj) && !isFilledCell(lastObj)) {
                             return result;
                         }
                         return [...result, obj];
@@ -418,11 +423,15 @@ export const TimeSlotBarWeekDays = ({
 
                 // Fill in empty cells with timings & corresponding cell lengths
                 while (i < cellsArray.length) {
-                    if (isEmpty(cellsArray[i])) {
-                        const startTime =
-                            cellsArray[i - 1]?.endTime ?? minStartTime;
-                        const endTime =
-                            cellsArray[i + 1]?.startTime ?? maxEndTime;
+                    if (!isFilledCell(cellsArray[i])) {
+                        const previousCell = cellsArray[i - 1];
+                        const nextCell = cellsArray[i + 1];
+                        const startTime = isFilledCell(previousCell)
+                            ? previousCell.endTime
+                            : minStartTime;
+                        const endTime = isFilledCell(nextCell)
+                            ? nextCell.startTime
+                            : maxEndTime;
                         if (startTime !== endTime) {
                             const cellLength =
                                 DateHelper.getTimeDiffInMinutes(
@@ -443,17 +452,19 @@ export const TimeSlotBarWeekDays = ({
             case "flexible":
                 // Fill in individual empty cell with interval timings
                 while (i < cellsArray.length) {
-                    if (isEmpty(cellsArray[i])) {
+                    const cell = cellsArray[i];
+                    if (isFilledCell(cell)) {
+                        i += cell.cellLength;
+                    } else {
                         cellsArray[i] = generateFallbackCell(i);
                         i++;
-                    } else {
-                        i += cellsArray[i].cellLength;
                     }
                 }
                 break;
         }
         return cellsArray.filter(
-            (slot) => !isEmpty(slot) && slot.cellLength > 0
+            (slot): slot is TimeSlotCell =>
+                isFilledCell(slot) && slot.cellLength > 0
         );
     }
 

@@ -3,12 +3,12 @@ import type {
     MaintenanceAdditionalAttributes,
 } from "./types";
 
-export const renderDescriptionWithProps =
-    (type: "maintenance" | "inactivity") =>
-    // eslint-disable-next-line react/display-name
-    (
+export const renderDescriptionWithProps = (
+    type: "maintenance" | "inactivity"
+) =>
+    function renderDescription(
         attrs?: MaintenanceAdditionalAttributes | InactivityAdditionalAttributes
-    ) => {
+    ) {
         switch (type) {
             case "maintenance": {
                 const descriptionAttrs =

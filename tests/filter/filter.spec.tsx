@@ -495,6 +495,119 @@ describe("Filter", () => {
                 expect(screen.getByText("Clear all")).toBeInTheDocument();
             });
         });
+
+        describe("Custom option shape", () => {
+            it("should render labels using labelExtractor", () => {
+                render(
+                    <Filter.Checkbox
+                        title="Custom Options"
+                        options={CUSTOM_FLAT_OPTIONS}
+                        valueExtractor={customValueExtractor}
+                        labelExtractor={customLabelExtractor}
+                    />
+                );
+
+                expect(
+                    screen.getByRole("checkbox", { name: "Apple" })
+                ).toBeInTheDocument();
+                expect(
+                    screen.getByRole("checkbox", { name: "Banana" })
+                ).toBeInTheDocument();
+            });
+
+            it("should call onSelect with the original custom option", () => {
+                const mockOnSelect = jest.fn();
+                render(
+                    <Filter.Checkbox
+                        title="Custom Options"
+                        options={CUSTOM_FLAT_OPTIONS}
+                        valueExtractor={customValueExtractor}
+                        labelExtractor={customLabelExtractor}
+                        onSelect={mockOnSelect}
+                    />
+                );
+
+                fireEvent.click(
+                    screen.getByRole("checkbox", { name: "Banana" })
+                );
+
+                expect(mockOnSelect).toHaveBeenCalledWith([
+                    CUSTOM_FLAT_OPTIONS[1],
+                ]);
+            });
+
+            it("should match selectedOptions by extracted value", () => {
+                render(
+                    <Filter.Checkbox
+                        title="Custom Options"
+                        options={CUSTOM_FLAT_OPTIONS}
+                        valueExtractor={customValueExtractor}
+                        labelExtractor={customLabelExtractor}
+                        selectedOptions={[{ id: 2, name: "Banana" }]}
+                    />
+                );
+
+                expect(
+                    screen.getByRole("checkbox", { name: "Banana" })
+                ).toBeChecked();
+                expect(
+                    screen.getByRole("checkbox", { name: "Apple" })
+                ).not.toBeChecked();
+            });
+
+            it("should select all nested custom children when parent is clicked", () => {
+                const mockOnSelect = jest.fn();
+                render(
+                    <Filter.Checkbox
+                        title="Custom Nested Options"
+                        options={CUSTOM_NESTED_OPTIONS}
+                        valueExtractor={customValueExtractor}
+                        labelExtractor={customLabelExtractor}
+                        onSelect={mockOnSelect}
+                    />
+                );
+
+                const parentItem = screen
+                    .getByText("Fruits")
+                    .closest('[role="treeitem"]');
+                fireEvent.click(parentItem!);
+
+                expect(mockOnSelect).toHaveBeenCalledWith(
+                    CUSTOM_NESTED_OPTIONS[0].options
+                );
+            });
+
+            it("should support primitive options with extractors", () => {
+                const mockOnSelect = jest.fn();
+                render(
+                    <Filter.Checkbox
+                        title="Primitive Options"
+                        options={["Apple", "Banana"]}
+                        valueExtractor={(item) => item}
+                        labelExtractor={(item) => item}
+                        onSelect={mockOnSelect}
+                    />
+                );
+
+                fireEvent.click(
+                    screen.getByRole("checkbox", { name: "Banana" })
+                );
+
+                expect(mockOnSelect).toHaveBeenCalledWith(["Banana"]);
+            });
+
+            it("should require extractors when options are not { value, label }", () => {
+                const element = (
+                    // @ts-expect-error -- extractors are required for custom option shapes
+                    <Filter.Checkbox
+                        title="Custom"
+                        options={CUSTOM_FLAT_OPTIONS}
+                    />
+                );
+
+                expect(element).toBeDefined();
+            });
+        });
     });
 });
 
@@ -672,3 +785,31 @@ const FLAT_OPTIONS: FilterItemCheckboxOptionProps[] = [
         label: "Option 3",
     },
 ];
+
+interface CustomOption {
+    id: number;
+    name: string;
+    options?: CustomOption[] | undefined;
+}
+
+const CUSTOM_FLAT_OPTIONS: CustomOption[] = [
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+];
+const CUSTOM_NESTED_OPTIONS: CustomOption[] = [
+    {
+        id: 10,
+        name: "Fruits",
+        options: [
+            { id: 1, name: "Apple" },
+            { id: 2, name: "Banana" },
+        ],
+    },
+    { id: 20, name: "Bread" },
+];
+
+// =============================================================================
+// HELPER FUNCTIONS
+// =============================================================================
+const customValueExtractor = (item: CustomOption) => String(item.id);
+const customLabelExtractor = (item: CustomOption) => <span>{item.name}</span>;

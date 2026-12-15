@@ -14,8 +14,7 @@ interface MaskValueOptions {
 // =============================================================================
 export class StringHelper {
     public static transformWithSpaces(
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        value: string | any,
+        value: string,
         groupLength: number
     ): string {
         const regex = "(.{" + groupLength + "})";
@@ -134,6 +133,8 @@ export class StringHelper {
         return `${start}...${end}`;
     }
 
+    private static textWidthCanvas: HTMLCanvasElement | undefined;
+
     /**
      * Returns the width of the text in the specified font
      * https://stackoverflow.com/questions/118241/calculate-text-width-with-javascript/21015393#21015393
@@ -144,13 +145,11 @@ export class StringHelper {
         }
 
         // create a reusable canvas object for better performance
-        const canvas =
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (this.getTextWidth as any).canvas ||
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ((this.getTextWidth as any).canvas =
-                document.createElement("canvas"));
-        const context = canvas.getContext("2d");
+        StringHelper.textWidthCanvas ??= document.createElement("canvas");
+        const context = StringHelper.textWidthCanvas.getContext("2d");
+        if (!context) {
+            return 0;
+        }
         context.font = font;
 
         const metrics = context.measureText(text);

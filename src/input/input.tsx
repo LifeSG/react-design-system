@@ -74,7 +74,7 @@ const Component = (
     const convertInputString = (value: string | number | readonly string[]) => {
         if (!value) return "";
         if (allowSpacing) {
-            return StringHelper.transformWithSpaces(value, spacing);
+            return StringHelper.transformWithSpaces(String(value), spacing);
         }
         return value;
     };
