@@ -23,9 +23,11 @@ import {
     getAllDescendantKeyPaths,
     hasNestedOptions,
 } from "./filter-item-checkbox-helpers";
-import type { FlattenedFilterOption } from "./internal-types";
 import type {
     FilterItemCheckboxExtractorProps,
+    FlattenedFilterOption,
+} from "./internal-types";
+import type {
     FilterItemCheckboxOptionProps,
     FilterItemCheckboxProps,
 } from "./types";
