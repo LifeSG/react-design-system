@@ -45,6 +45,7 @@ export const Tag = ({
 
     return (
         <Element
+            type={interactive ? "button" : undefined}
             className={clsx(
                 styles.wrapper,
                 colorClassMap[type]?.[colorType],
