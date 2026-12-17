@@ -1,3 +1,5 @@
+import "react-zoom-pan-pinch/dist/styles.css";
+
 import {
     ChevronLeftIcon,
     ChevronRightIcon,
@@ -401,7 +403,9 @@ export const Component = (
                                         onZoomStop={handleZoom}
                                         onWheel={handleZoom}
                                     >
-                                        <TransformComponent>
+                                        <TransformComponent
+                                            disableStyleInjection // a static stylesheet is loaded instead to support strict CSP rules
+                                        >
                                             <StatefulImage
                                                 className={styles.slideImage}
                                                 src={item.src}
