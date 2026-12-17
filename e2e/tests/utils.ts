@@ -73,6 +73,10 @@ export abstract class AbstractStoryPage {
 
         await expect(this.layout).toBeVisible();
 
+        if (await this.page.getByTestId("story-csp-error").isVisible()) {
+            throw new Error("CSP violation detected");
+        }
+
         if (await this.page.locator("#devtools-indicator").isVisible()) {
             console.warn(
                 "DevTools indicator is visible, collapsing it to avoid interference with screenshots. Please check the console logs for more details."
