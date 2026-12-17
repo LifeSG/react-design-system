@@ -67,7 +67,7 @@
         "fabric": "^7.2.0",
         "immer": "^10.0.2",
         "react-virtuoso": "^4.12.5",
-        "react-zoom-pan-pinch": "^3.3.0"
+        "react-zoom-pan-pinch": "^4.4.0"
     },
     "devDependencies": {
         "@babel/core": "^7.25.2",

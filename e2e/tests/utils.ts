@@ -71,6 +71,10 @@ export abstract class AbstractStoryPage {
             `/components/${this.component}/${story}?${queryString}`
         );
 
+        if (await this.page.getByTestId("story-csp-error").isVisible()) {
+            throw new Error("CSP violation detected");
+        }
+
         await expect(this.layout).toBeVisible();
 
         if (await this.page.locator("#devtools-indicator").isVisible()) {
