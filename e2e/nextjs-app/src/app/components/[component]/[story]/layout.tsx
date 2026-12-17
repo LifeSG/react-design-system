@@ -23,6 +23,7 @@ import "@lifesg/react-design-system/theme/styles/wogaa.css";
 import { headers } from "next/headers";
 import type React from "react";
 
+import { CspChecker } from "./csp-checker";
 import styles from "./layout.module.css";
 import { Providers } from "./providers";
 
@@ -35,9 +36,14 @@ export default async function Layout({
 
     return (
         <Providers nonce={nonce || undefined}>
-            <div data-testid="story-layout" className={styles["story-layout"]}>
-                {children}
-            </div>
+            <CspChecker>
+                <div
+                    data-testid="story-layout"
+                    className={styles["story-layout"]}
+                >
+                    {children}
+                </div>
+            </CspChecker>
         </Providers>
     );
 }
