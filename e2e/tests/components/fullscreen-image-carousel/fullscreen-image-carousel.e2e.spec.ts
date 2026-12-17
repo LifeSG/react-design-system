@@ -14,6 +14,9 @@ class StoryPage extends AbstractStoryPage {
         counter: Locator;
         fileInfoName: Locator;
         customAction: (name: string) => Locator;
+        zoomInBtn: Locator;
+        zoomOutBtn: Locator;
+        zoomContent: (index: number) => Locator;
     };
 
     constructor(page: Page) {
@@ -35,7 +38,30 @@ class StoryPage extends AbstractStoryPage {
              * that the label reaches the DOM.
              */
             customAction: (name: string) => page.getByRole("button", { name }),
+            zoomInBtn: page.getByRole("button", { name: "Zoom in" }),
+            zoomOutBtn: page.getByRole("button", { name: "Zoom out" }),
+            /*
+             * react-zoom-pan-pinch applies the zoom as a CSS transform on the
+             * content element. Its class is hashed by the library's css module,
+             * so match on the stable prefix.
+             */
+            zoomContent: (index: number) =>
+                page
+                    .getByTestId("slide-item")
+                    .nth(index)
+                    .locator('[class*="transform-component-module_content"]'),
         };
+    }
+
+    /**
+     * Reads the current zoom scale applied to the specified slide's image.
+     * Returns 1 when no transform is applied.
+     */
+    public async getZoomScale(index: number) {
+        return this.locators.zoomContent(index).evaluate((el) => {
+            const { transform } = getComputedStyle(el);
+            return transform === "none" ? 1 : new DOMMatrix(transform).a;
+        });
     }
 }
 
@@ -303,6 +329,59 @@ test.describe("FullscreenImageCarousel", () => {
         test("Custom actions (mobile)", async ({ story }) => {
             await compareScreenshot(story, "mount", {
                 fullscreen: true,
+            });
+        });
+    });
+
+    test.describe(() => {
+        test.beforeEach(async ({ story }) => {
+            await story.init("default", { size: "mobile" });
+            await story.page.waitForLoadState("networkidle");
+            await waitForCarouselImages(story);
+        });
+
+        test("Zoom in and zoom out", async ({ story }) => {
+            await test.step("Verify slide starts unzoomed", async () => {
+                await expect(story.locators.zoomInBtn).toBeVisible();
+                await expect(story.locators.zoomOutBtn).toBeHidden();
+                expect(await story.getZoomScale(0)).toBe(1);
+            });
+
+            await test.step("Zoom in", async () => {
+                await story.locators.zoomInBtn.click();
+
+                await expect(story.locators.zoomOutBtn).toBeVisible();
+                await expect(story.locators.zoomInBtn).toBeHidden();
+                await expect
+                    .poll(() => story.getZoomScale(0))
+                    .toBeGreaterThan(1);
+                await compareScreenshot(story, "after-zoom-in", {
+                    fullscreen: true,
+                });
+            });
+
+            await test.step("Zoom out", async () => {
+                await story.locators.zoomOutBtn.click();
+
+                await expect(story.locators.zoomInBtn).toBeVisible();
+                await expect(story.locators.zoomOutBtn).toBeHidden();
+                await expect.poll(() => story.getZoomScale(0)).toBe(1);
+                await compareScreenshot(story, "after-zoom-out", {
+                    fullscreen: true,
+                });
+            });
+
+            await test.step("Zoom resets when changing slide", async () => {
+                await story.locators.zoomInBtn.click();
+                await expect(story.locators.zoomOutBtn).toBeVisible();
+
+                await story.locators.forwardBtn.click();
+
+                await expect(story.locators.zoomInBtn).toBeVisible();
+                await expect.poll(() => story.getZoomScale(1)).toBe(1);
+                await compareScreenshot(story, "after-slide-change", {
+                    fullscreen: true,
+                });
             });
         });
     });
