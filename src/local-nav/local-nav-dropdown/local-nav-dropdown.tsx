@@ -75,7 +75,7 @@ const Component = (
     }, []);
 
     useEffect(() => {
-        addStylesheetForDocumentBody();
+        initialiseStylesForDocumentBody();
         return () => {
             applyBodyStyleClass("remove");
         };
@@ -143,44 +143,31 @@ const Component = (
     // HELPER FUNCTIONS
     // =============================================================================
 
-    const addStylesheetForDocumentBody = () => {
-        /**
-         * This stylesheet is to manipulate the <body>. We only add once
-         */
-        if (!document.getElementById(STYLESHEET_ID)) {
-            const overlayStyleSheet = document.createElement("style");
-            overlayStyleSheet.id = STYLESHEET_ID;
+    const initialiseStylesForDocumentBody = () => {
+        const documentWidth = document.documentElement.clientWidth;
+        const windowWidth = window.innerWidth;
+        const scrollBarWidth = windowWidth - documentWidth;
 
-            const documentWidth = document.documentElement.clientWidth;
-            const windowWidth = window.innerWidth;
-            const scrollBarWidth = windowWidth - documentWidth;
-
-            overlayStyleSheet.innerHTML = `
-				.${DROPDOWN_OPEN_CLASSNAME} {
-					overflow: hidden;
-					padding-right: ${scrollBarWidth}px !important;
-					-ms-overflow-style: none;
-					scrollbar-width: none;
-				}
-
-				.${DROPDOWN_OPEN_CLASSNAME}::-webkit-scrollbar {
-					display: none;
-				}
-			`;
-
-            document.body.appendChild(overlayStyleSheet);
-        }
+        document.documentElement.style.setProperty(
+            styles.tokens.global.scrollbarWidth,
+            `${scrollBarWidth}px`
+        );
     };
 
+    /**
+     * This sets the style of <body> to hide the scrollbar
+     */
     const applyBodyStyleClass = (action: "add" | "remove") => {
-        const isOverlayStyleClassApplied = document.body.classList.contains(
-            DROPDOWN_OPEN_CLASSNAME
+        const isDropdownOpenClassApplied = document.body.classList.contains(
+            styles.tokens.global.dropdownOpenClass
         );
 
-        if (action === "add" && !isOverlayStyleClassApplied) {
-            document.body.classList.add(DROPDOWN_OPEN_CLASSNAME);
-        } else if (action === "remove" && isOverlayStyleClassApplied) {
-            document.body.classList.remove(DROPDOWN_OPEN_CLASSNAME);
+        if (action === "add" && !isDropdownOpenClassApplied) {
+            document.body.classList.add(styles.tokens.global.dropdownOpenClass);
+        } else if (action === "remove" && isDropdownOpenClassApplied) {
+            document.body.classList.remove(
+                styles.tokens.global.dropdownOpenClass
+            );
         }
     };
 
@@ -442,9 +429,3 @@ const Component = (
  * @keywords in-page navigation, sections
  */
 export const LocalNavDropdown = React.forwardRef(Component);
-
-// =============================================================================
-// CONSTANTS
-// =============================================================================
-const STYLESHEET_ID = "lifesg-ds-local-nav-dropdown-stylesheet";
-const DROPDOWN_OPEN_CLASSNAME = "lifesg-ds-local-nav-dropdown-open";
