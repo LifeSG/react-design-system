@@ -224,14 +224,17 @@ export const imageGallerySlide = css`
     justify-content: center;
     align-items: center;
 
+    /* These classes are set by react-zoom-pan-pinch. The styles are unlayered
+    and would normally take precedence over our "@layer fds", so we need to
+    use !important to override them */
     .react-transform-wrapper {
-        height: 100%;
-        width: 100%;
+        height: 100% !important;
+        width: 100% !important;
     }
 
     .react-transform-component {
-        height: 100%;
-        width: 100%;
+        height: 100% !important;
+        width: 100% !important;
     }
 `;
 
