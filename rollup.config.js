@@ -59,17 +59,11 @@ const basePlugins = [
     json(), // converts JSON files to ES6 modules
 ];
 
-// Wraps the external function set by excludeDependenciesFromBundle to
-// force-bundle external CSS imports (processed by libStylePlugin) while
-// keeping JS external.
-function bundleExternalCss() {
-    const externalImports = [
-        "@govtechsg/sgds-web-component/themes/", // SGDS theme
-        "react-zoom-pan-pinch/dist/",
-    ];
-
+// Wraps the external function set by excludeDependenciesFromBundle to force-bundle
+// SGDS CSS theme imports (processed by libStylePlugin) while keeping JS external.
+function bundleSgdsCss() {
     return {
-        name: "bundle-external-css",
+        name: "bundle-sgds-css",
         options(opts) {
             const originalExternal = opts.external;
             if (typeof originalExternal === "function") {
@@ -77,8 +71,8 @@ function bundleExternalCss() {
                     ...opts,
                     external(id, parentId, isResolved) {
                         if (
-                            externalImports.some((prefix) =>
-                                id.startsWith(prefix)
+                            id.startsWith(
+                                "@govtechsg/sgds-web-component/themes/"
                             )
                         ) {
                             return false;
@@ -117,7 +111,7 @@ function inlineScriptHash() {
 
 const plugins = [
     ...basePlugins,
-    bundleExternalCss(),
+    bundleSgdsCss(),
     inlineScriptHash(),
     typescript({
         useTsconfigDeclarationDir: true,
@@ -219,34 +213,6 @@ const plugins = [
         },
         customCSSPath: () => {
             return "/masthead/sgds-night.css";
-        },
-    }),
-    // Handles external react-zoom-pan-pinch CSS from node_modules as runtime
-    // style injection is explicitly disabled.
-    libStylePlugin({
-        include: ["node_modules/react-zoom-pan-pinch/dist/*.css"],
-        postCssPlugins: [
-            // Inject `@layer fds.react-zoom-pan-pinch` into the generated CSS file
-            // This has lower priority than the default `fds` layer.
-            {
-                postcssPlugin: "postcss-layer",
-                Once(root, com) {
-                    const { postcss } = com;
-                    const layer = postcss.atRule({
-                        name: "layer",
-                        params: "fds.react-zoom-pan-pinch",
-                        nodes: root.nodes,
-                    });
-                    root.removeAll();
-                    root.append(layer);
-                },
-            },
-        ],
-        customCSSInjectedPath: () => {
-            return "/react-zoom-pan-pinch.css";
-        },
-        customCSSPath: () => {
-            return "/fullscreen-image-carousel/react-zoom-pan-pinch.css";
         },
     }),
     // Copies theme CSS files to dist, resolving @import and @mixin directives.
