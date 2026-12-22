@@ -11,7 +11,11 @@ export const tokens = {
         viewportHeight:
             "--fds-internal-localNavDropdown-navItemList-viewportHeight",
     },
-};
+    global: {
+        scrollbarWidth: "--fds-internal-localNavDropdown-body-scrollbarWidth",
+        dropdownOpenClass: "lifesg-ds-local-nav-dropdown-open",
+    },
+} as const;
 
 // -----------------------------------------------------------------------------
 // NAV SELECT
@@ -157,6 +161,19 @@ export const navWrapper = css`
     top: var(${tokens.navWrapper.stickyOffset});
     width: 100%;
     z-index: 10;
+
+    :global() {
+        .${tokens.global.dropdownOpenClass} {
+            padding-right: var(${tokens.global.scrollbarWidth}, 0) !important;
+            overflow: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .${tokens.global.dropdownOpenClass}::-webkit-scrollbar {
+            display: none;
+        }
+    }
 `;
 
 export const navWrapperStickied = css`

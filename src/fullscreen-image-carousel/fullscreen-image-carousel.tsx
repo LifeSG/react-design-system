@@ -1,3 +1,5 @@
+import "react-zoom-pan-pinch/dist/styles.css";
+
 import {
     ChevronLeftIcon,
     ChevronRightIcon,
@@ -271,8 +273,11 @@ export const Component = (
             zoomRefs.current?.[currentSlide]?.centerView(zoomRatio);
             setZoom(zoomRatio ?? 1);
         } else {
+            // Previously this used resetTransform, but it has an animation
+            // delay which is not reported by onZoom. centerView does not
+            // have this issue as it does not trigger onZoom.
+            zoomRefs.current?.[currentSlide]?.centerView(1);
             setZoom(1);
-            zoomRefs.current?.[currentSlide]?.resetTransform();
         }
     };
 
@@ -401,7 +406,9 @@ export const Component = (
                                         onZoomStop={handleZoom}
                                         onWheel={handleZoom}
                                     >
-                                        <TransformComponent>
+                                        <TransformComponent
+                                            disableStyleInjection // a static stylesheet is loaded instead to support strict CSP rules
+                                        >
                                             <StatefulImage
                                                 className={styles.slideImage}
                                                 src={item.src}
@@ -541,7 +548,7 @@ export const Component = (
                         aria-label={zoom === 1 ? "Zoom in" : "Zoom out"}
                         onClick={handleMagnifier}
                     >
-                        {zoom === 1 ? (
+                        {zoom <= 1 ? (
                             <MagnifierPlusIcon aria-hidden />
                         ) : (
                             <MagnifierMinusIcon aria-hidden />
