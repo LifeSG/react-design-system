@@ -13,7 +13,7 @@ fi
 
 # Pre-cache Playwright image to speed up the Docker build command
 
-PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.58.2-noble"
+PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.66.0-noble"
 
 if ! docker image inspect "$PLAYWRIGHT_IMAGE" > /dev/null 2>&1; then
     echo "Pulling $PLAYWRIGHT_IMAGE..."

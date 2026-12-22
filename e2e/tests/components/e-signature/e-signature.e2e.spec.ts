@@ -55,10 +55,14 @@ class StoryPage extends AbstractStoryPage {
         };
     }
 
-    async drawOnCanvas(): Promise<void> {
+    async waitForModalOpen(): Promise<void> {
         await this.locators.canvas.waitFor({ state: "visible" });
         await waitForAnimationEnd(this.locators.signatureModal);
         await waitForAnimationEnd(this.locators.canvas);
+    }
+
+    async drawOnCanvas(): Promise<void> {
+        await this.waitForModalOpen();
 
         const box = await this.locators.canvas.boundingBox();
         if (!box) throw new Error("Canvas bounding box not found");
@@ -284,6 +288,7 @@ test.describe("ESignature", () => {
 
         test("Modal (mobile)", async ({ story }) => {
             await story.locators.addSignatureButton.click();
+            await story.waitForModalOpen();
 
             await expect(story.locators.signatureModal).toBeVisible();
             await compareScreenshot(story, "modal-open", { fullscreen: true });
@@ -301,6 +306,7 @@ test.describe("ESignature", () => {
 
         test("Modal (mobile landscape)", async ({ story }) => {
             await story.locators.addSignatureButton.click();
+            await story.waitForModalOpen();
 
             await expect(story.locators.signatureModal).toBeVisible();
             await compareScreenshot(story, "modal-open", { fullscreen: true });
@@ -314,6 +320,7 @@ test.describe("ESignature", () => {
 
         test("Modal (dark mode)", async ({ story }) => {
             await story.locators.addSignatureButton.click();
+            await story.waitForModalOpen();
 
             await expect(story.locators.signatureModal).toBeVisible();
             await compareScreenshot(story, "modal-open", { fullscreen: true });
@@ -327,6 +334,7 @@ test.describe("ESignature", () => {
 
         test("Edit drawing", async ({ story }) => {
             await story.locators.editSignatureButton.click();
+            await story.waitForModalOpen();
 
             await expect(story.locators.signatureModal).toBeVisible();
             await compareScreenshot(story, "modal-edit", { fullscreen: true });
